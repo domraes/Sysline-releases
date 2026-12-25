@@ -1,13 +1,13 @@
 {
-  "latest": "0.1.3-beta",
+  "latest": "0.1.4-beta",
   "minimum": "0.1.0-beta",
-  "url": "https://github.com/domraes/Sysline-releases/releases/download/v0.1.3-beta/Sysline-0.1.3-beta-Windows.zip",
-  "sha256": "A3F47324759DECD2E2CE94878A514825D0888CBCC2E6595FAD79BFE895FF1D9B",
-  "notes": "Novo instalador: dê duplo clique no Sysline.exe e clique em Instalar (sem arquivos .bat). Diagramas novos são salvos como .sysline. Publicação assinada.",
+  "url": "https://github.com/domraes/Sysline-releases/releases/download/v0.1.4-beta/Sysline-0.1.4-beta-Windows.zip",
+  "sha256": "DA8FDB47885195FFFFD08C2AA3D27546D85606FC5294B43974EB904DEA7780A4",
+  "notes": "Janela Instalar/Atualizar embutida no Sysline.exe, sem arquivos .bat\nDiagramas novos são salvos como .sysline (os .svd continuam abrindo)\nValidade e atualizações protegidas por assinatura digital\nAviso de vencimento da Beta a partir de 01/12/2027\nProgresso do download na janela de atualização",
   "validUntil": "2028-02-01",
   "message": "",
   "feeds": [],
   "dropDefault": false,
-  "sig": "MEUCIHDuQOgDhpGFe2QF5X+vVtk+jiya5dIc1TGyoZi2IUmzAiEA0xqcPaALnsOKOu7MzSRrhHNKYfP/yEw6h+iwllDCoaw=",
-  "validSig": "MEYCIQC7NjCvel2/aLEBtEzANK7P2saknO4uxDIDrXCBYsIrwQIhAOOeiit+CfPzIE8QpZGgCGrPXT7kVwEyfqSyd79P7uBT"
+  "sig": "MEUCIAX0E9uAmoPAfi6NX5jkcgav04IoPHmq7182mLAGrreOAiEA+i0Ny0E+QcLoYs7mm55HpetKHad8PXo0Epcqzzrjhfo=",
+  "validSig": "MEUCIQDNLm/ZwYzCp7PBqYJFmxTxZCc6sVnbrmJWFX+k/C2B6wIgS7mtA8paj9NSl3snoTY6eR+CX/dj/r4lB2QN/TTfkc0="
 }
