@@ -1,16 +1,16 @@
 {
-  "latest": "0.1.10",
+  "latest": "0.1.11",
   "minimum": "0.1.0-beta",
-  "url": "https://github.com/domraes/Sysline-releases/releases/download/v0.1.10/Sysline-0.1.10-Windows.zip",
-  "sha256": "FDC35C3DC66FEAD21B8E546334A4726644158BFBE23C0EF6CFFCEC122E4B29F5",
-  "notes": "• PDF melhorado: as abas e o título acompanham o tamanho do diagrama, sem ficar minúsculos nem gigantes\n• Nome da vista (aba) em destaque no topo de cada página do PDF\n• Melhorias gerais e correções",
+  "url": "https://github.com/domraes/Sysline-releases/releases/download/v0.1.11/Sysline-0.1.11-Windows.zip",
+  "sha256": "FAB5CB20867F55EF9C2F94582C2FFEE8B5A1B1C4EBDE3013C18F8BE61707C7E7",
+  "notes": "• Atualização melhorada: o download agora acontece em segundo plano, você continua usando o programa enquanto baixa\n• Se a conexão cair ou o programa fechar, o download continua de onde parou (não recomeça do zero)\n• Quando termina, um botão na barra de status instala e reinicia (pergunta antes se houver algo sem salvar)\n• PDF melhorado: as abas e o título acompanham o tamanho do diagrama, sem ficar minúsculos nem gigantes\n• Nome da vista (aba) em destaque no topo de cada página do PDF\n• Melhorias gerais e correções",
   "validUntil": "2028-02-01",
   "message": "",
   "feeds": [],
   "dropDefault": false,
-  "setupUrl": "https://github.com/domraes/Sysline-releases/releases/download/v0.1.10/Sysline-Setup-0.1.10.exe",
-  "setupSha256": "25356EAE6815DD0FECFCE729ECEC3D158E55F33B929026A8E37CB8EF0B235586",
-  "sig": "MEYCIQC2f994iCjLCppvBcmU9bQSNlULXtInePCniYwmMlunVgIhAJXw76H0TBUsQ7uMAK1tOYCiN0xjBzupYiJ2Ho7/lPIK",
-  "sig2": "MEUCIAtx9GfwPlLXsjMj5B1x6g+yLnqpvXmV8V4KjOEq6e9vAiEA0uBGnl3sj3nHbTtCkI8sshuQEhx0/cdqjSTRV5M7DAU=",
-  "validSig": "MEUCIQDVj7Fwe5T1dOB9IPhIpQm9lfO/4gt/oex0GHAM6x+wXwIgTaB1WGQDwcQJlAftY7kuDN6RlArsgaVolQ5sVVYiLb8="
+  "setupUrl": "https://github.com/domraes/Sysline-releases/releases/download/v0.1.11/Sysline-Setup-0.1.11.exe",
+  "setupSha256": "28D2A54582829BAB066EFCE47418A9C5EA03C30D045FDB9ADBDF990C86107274",
+  "sig": "MEQCIC/lh0BgMbuJz1WIZ3RfOOEZhK5Pb5Rhrs8MfsnIM7PzAiAiFbfSfwl1JTt00vTmNEFm0DPAc4E1VAmqm8ILDBq9nQ==",
+  "sig2": "MEUCIFLwoSOlYxSmEZQwhatDP+/EUyGKMqmbBifiY9mmfQPqAiEAnSZj05IE9LqPtVItVCXrqefvrpyyQUZKfPQHFYKabVU=",
+  "validSig": "MEQCIEQ0mWc8XUU9/mjAPqb0FZMUhow6zENmCjjoDHcEu9ZyAiBozwbRzRLE0xHFKYaE4ltPJBy6uNxpCIWsm42JyjV6Lg=="
 }
