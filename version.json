@@ -1,13 +1,13 @@
 {
-  "latest": "0.1.6-beta",
+  "latest": "0.1.7-beta",
   "minimum": "0.1.0-beta",
-  "url": "https://github.com/domraes/Sysline-releases/releases/download/v0.1.6-beta/Sysline-0.1.6-beta-Windows.zip",
-  "sha256": "0BD70A94877A1EE4FE44CB85D6D05996C67E5E5A84B350AADB443115279DD02D",
-  "notes": "• Desinstalar agora remove também os atalhos do Menu Iniciar e da Área de Trabalho\n• Textos e descrições ajustados para qualquer tipo de instalação, não só sistemas de bordo\n• Melhorias gerais e correções",
+  "url": "https://github.com/domraes/Sysline-releases/releases/download/v0.1.7-beta/Sysline-0.1.7-beta-Windows.zip",
+  "sha256": "A3BBB52D60010D7638F771984130711E21351885BB1BA50B43F7E9AF33DF0A9A",
+  "notes": "• O programa abre mais rápido\n• Desinstalar agora remove também os atalhos do Menu Iniciar e da Área de Trabalho\n• Melhorias gerais e correções",
   "validUntil": "2028-02-01",
   "message": "",
   "feeds": [],
   "dropDefault": false,
-  "sig": "MEUCIQC7xSs3s+igRz6DsTVvNypDQhKjIWCPdr0JwfNNFg5YbgIgIgg+f4V8QbryA2HhDbAWZXIT7pbUwTBgw8oMk39yXRI=",
-  "validSig": "MEUCIQC2xdb9Qj5ag+Gmt1yua51nJwyMkA6RZGRtkIklz/En7gIgYpuuAnbaihLkwTv9PVpcy/ALmwpkGZ0tk2lxBAX+ft8="
+  "sig": "MEQCID7BT1Uqu2Qnf2O3dE84VqjNbNHY65GNvw275UNkX673AiB3REK6Ylny+PeafyIucAQ4/Laclrgg2mLn6eCXLyzTkw==",
+  "validSig": "MEYCIQCO2vIOOfMFfIBmkuoF5DCTE9eo9P7aSH3ywYcR1FmIJgIhALH4g3lbhSfL1v7ktsRNTI/OhHi2/sHjeUVf7gYHxSjY"
 }
