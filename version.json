@@ -1,13 +1,13 @@
 {
-  "latest": "0.1.4-beta",
+  "latest": "0.1.5-beta",
   "minimum": "0.1.0-beta",
-  "url": "https://github.com/domraes/Sysline-releases/releases/download/v0.1.4-beta/Sysline-0.1.4-beta-Windows.zip",
-  "sha256": "DA8FDB47885195FFFFD08C2AA3D27546D85606FC5294B43974EB904DEA7780A4",
-  "notes": "Janela Instalar/Atualizar embutida no Sysline.exe, sem arquivos .bat\nDiagramas novos são salvos como .sysline (os .svd continuam abrindo)\nValidade e atualizações protegidas por assinatura digital\nAviso de vencimento da Beta a partir de 01/12/2027\nProgresso do download na janela de atualização",
+  "url": "https://github.com/domraes/Sysline-releases/releases/download/v0.1.5-beta/Sysline-0.1.5-beta-Windows.zip",
+  "sha256": "3E9CC70BA8351867F472FB6D243B926FCDD4AE36651033C9B8C62BDF8D2EA885",
+  "notes": "• Nova janela de atualização, com a lista de novidades e uma barra mostrando o andamento\n• Tabela de revisão: agora dá para aumentar o texto e os elementos\n• Tabela de revisão: botão para mostrar todas as revisões de uma vez\n• Salvar ficou mais simples, com o novo formato de arquivo .sysline\n• Melhorias gerais e correções",
   "validUntil": "2028-02-01",
   "message": "",
   "feeds": [],
   "dropDefault": false,
-  "sig": "MEUCIAX0E9uAmoPAfi6NX5jkcgav04IoPHmq7182mLAGrreOAiEA+i0Ny0E+QcLoYs7mm55HpetKHad8PXo0Epcqzzrjhfo=",
-  "validSig": "MEUCIQDNLm/ZwYzCp7PBqYJFmxTxZCc6sVnbrmJWFX+k/C2B6wIgS7mtA8paj9NSl3snoTY6eR+CX/dj/r4lB2QN/TTfkc0="
+  "sig": "MEUCIQCw9pzH8O0FMRWu+cu8/c/EOtRkb9BPOnRcaP7KxuOVZgIgcQRAi1UybzbDPyT0TqG2+0OiUByuWhBFTxx1NAScU0A=",
+  "validSig": "MEQCIFK/0pwdc+MwUgJxIrU95wNQGe+HS/B737iujfTBJhOvAiAvUZdxJjO1XFAdvtonGfL8jqpWFy9DVGd0j8bIC8cvHg=="
 }
