@@ -156,6 +156,14 @@ a{color:inherit}
 .get .meta{color:#9CA3AF;font-size:14px;margin-top:12px}
 .gcols{display:grid;grid-template-columns:1fr 1fr;gap:40px;margin-top:40px}
 @media(max-width:800px){.gcols{grid-template-columns:1fr}}
+.assets{margin:26px 0 4px;max-width:760px;background:#0D1117;border:1px solid #30363D;border-radius:10px;padding:14px 16px;font-family:-apple-system,"Segoe UI",system-ui,sans-serif;position:relative;text-align:left}
+.assets .ah{color:#E6EDF3;font-weight:700;font-size:15px;margin:0 0 10px}.assets .ah i{font-style:normal;background:#30363D;border-radius:999px;padding:1px 8px;font-size:12px;margin-left:6px}
+.assets .ar{display:flex;justify-content:space-between;gap:12px;padding:9px 12px;border-top:1px solid #30363D;font-size:14px;color:#58A6FF}
+.assets .ar span:last-child{color:#7D8590;font-size:12.5px;white-space:nowrap}
+.assets .ar.hit{background:rgba(34,211,238,.13);outline:2px solid #22D3EE;border-radius:6px;border-top-color:transparent;font-weight:700}
+.assets .ar.dim{opacity:.45}
+.assets .pt{position:absolute;right:14px;top:-15px;background:#22D3EE;color:#0B1220;font-weight:700;font-size:12.5px;padding:4px 10px;border-radius:999px}
+.assets .nt{color:#9CA3AF;font-size:13px;margin:10px 2px 0}
 .get h3{font-size:16px;margin:0 0 12px;color:#E5E7EB}
 .steps{counter-reset:s;list-style:none;padding:0;margin:0;display:grid;gap:12px}
 .steps li{counter-increment:s;position:relative;padding-left:44px;color:#D1D5DB}
@@ -199,6 +207,7 @@ a{color:inherit}
         <a class="btn ghost" href="#vistas">Ver como funciona</a>
       </div>
       <div class="small">Beta · Windows 10 ou 11 · versão 0.1.5-beta</div>
+      <div class="small" style="margin-top:4px">No GitHub, baixe o arquivo <b>Sysline-0.1.5-beta-Windows.zip</b> na lista "Assets".</div>
     </div>
 
     <div class="shotwrap">
@@ -445,6 +454,15 @@ a{color:inherit}
     <h2>Baixe o Sysline.</h2>
     <a class="btn go" href="https://github.com/domraes/Sysline-releases/releases/latest">Baixar a versão 0.1.5-beta</a>
     <div class="meta">Beta · atualizado em 25/12/2026 · Windows 10 ou 11 (64 bits) · não precisa instalar o .NET</div>
+
+    <div class="assets" aria-label="Como a lista de arquivos aparece no GitHub">
+      <span class="pt">Baixe este</span>
+      <div class="ah">▾ Assets<i>3</i></div>
+      <div class="ar hit"><span>📦 Sysline-0.1.5-beta-Windows.zip</span><span>≈ 64 MB</span></div>
+      <div class="ar dim"><span>Source code (zip)</span><span>não precisa</span></div>
+      <div class="ar dim"><span>Source code (tar.gz)</span><span>não precisa</span></div>
+      <p class="nt">Ao clicar em <b>Baixar</b>, você cai na página da versão no GitHub. Role até <b>Assets</b> e baixe só o arquivo <b>Sysline-…-Windows.zip</b>. Os "Source code" são só para desenvolvedores.</p>
+    </div>
 
     <div class="gcols">
       <div>
