@@ -1,16 +1,16 @@
 {
-  "latest": "0.1.9",
+  "latest": "0.1.10",
   "minimum": "0.1.0-beta",
-  "url": "https://github.com/domraes/Sysline-releases/releases/download/v0.1.9/Sysline-0.1.9-Windows.zip",
-  "sha256": "3E6B44DEB4CC450AC3D273968A9DBAD71CFCF90AE652275F017EB0EEE9BE05D2",
-  "notes": "• Ao abrir um diagrama, ele já aparece centralizado e ajustado à tela\n• Novo instalador (Setup) mais simples e mais rápido para abrir\n• Mais segurança ao abrir arquivos de outras pessoas e nas exportações\n• Mais estabilidade: o programa avisa e registra erros, e salvar ficou mais seguro\n• Visual mais limpo, sem o selo Beta\n• Melhorias gerais e correções",
+  "url": "https://github.com/domraes/Sysline-releases/releases/download/v0.1.10/Sysline-0.1.10-Windows.zip",
+  "sha256": "FDC35C3DC66FEAD21B8E546334A4726644158BFBE23C0EF6CFFCEC122E4B29F5",
+  "notes": "• PDF melhorado: as abas e o título acompanham o tamanho do diagrama, sem ficar minúsculos nem gigantes\n• Nome da vista (aba) em destaque no topo de cada página do PDF\n• Melhorias gerais e correções",
   "validUntil": "2028-02-01",
   "message": "",
   "feeds": [],
   "dropDefault": false,
-  "setupUrl": "https://github.com/domraes/Sysline-releases/releases/download/v0.1.9/Sysline-Setup-0.1.9.exe",
-  "setupSha256": "750E56DD882C9D1580C0695E9E3A4297107B8193477025C0F20F4D52D4C23334",
-  "sig": "MEYCIQDVcBJ5XCA60jByCXf1ppMWn5adW+uHz4utNSukX463RAIhAPfJIzlGoSf2SBCNDmuLIzUgS4sbdH0SCWXHwdbWy4m+",
-  "sig2": "MEUCIQD0ff31otbG5ADVm8wM5MQBlYn08w56btIx8HYeQJ0qAgIgYTe2rbzi+XUE7Q2Cq+KUhH/MiLeTJysgi4N+xK5DjkU=",
-  "validSig": "MEYCIQDTJAbrw/ANgzJGC0gMgp7URMnJdIKXOHHZUHNRvl+npgIhAODP840ZxJLTwYI1uHRBwX4n9BYHURAMC/HkXLMQYNuC"
+  "setupUrl": "https://github.com/domraes/Sysline-releases/releases/download/v0.1.10/Sysline-Setup-0.1.10.exe",
+  "setupSha256": "F9A3F29A7AE11687E9A8D7ADED00289EDD59A8737CA96D4F8932DD9C891BFFD8",
+  "sig": "MEYCIQCHUH06tskdFDG1YUiLEUny3u9swVT/z+/oEi5IWJXs5gIhAO03rTJ1kVxEDCJPhSJx1xY+qonSrxVb2m9f2yVp1NuX",
+  "sig2": "MEUCIFqbGDGFAksu0a5xhiTrfZNbziqENoZwmSyjTCTRI/5vAiEAlgjxCWQyLEefps9OCZuh+K6tnBSu7eII2LysHgO5Pvc=",
+  "validSig": "MEUCIQC9nj89smYBnlAJ6jXVLDYTvNJciVb6PjOGHFbj9rdReAIgMw0YFsVDOnEGuAiZQiM62ezWaamj2YZYuPLln13f31E="
 }
