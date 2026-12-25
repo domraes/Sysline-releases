@@ -153,6 +153,11 @@ a{color:inherit}
 .get h2{font-size:clamp(28px,4vw,42px);margin:10px 0 10px;letter-spacing:-.02em}
 .get .btn.go{background:#22D3EE;color:#0B1220;font-size:17px;padding:15px 30px}
 .get .btn.go:hover{background:#67E8F9}
+.dl{display:flex;gap:14px;flex-wrap:wrap;margin-top:6px}
+.dlb{display:flex;flex-direction:column;gap:8px;max-width:340px}
+.dlb small{color:#9CA3AF;font-size:13px;line-height:1.45}
+.get .btn.go2{background:transparent;color:#E5E7EB;border:1.5px solid #4B5563;font-size:17px;padding:13.5px 28px}
+.get .btn.go2:hover{border-color:#22D3EE;color:#fff}
 .get .meta{color:#9CA3AF;font-size:14px;margin-top:12px}
 .gcols{display:grid;grid-template-columns:1fr 1fr;gap:40px;margin-top:40px}
 @media(max-width:800px){.gcols{grid-template-columns:1fr}}
@@ -207,7 +212,7 @@ a{color:inherit}
         <a class="btn ghost" href="#vistas">Ver como funciona</a>
       </div>
       <div class="small">Windows 10 ou 11 · versão 0.1.10</div>
-      <div class="small" style="margin-top:4px">O download começa direto (instalador Sysline-Setup-0.1.10.exe).</div>
+      <div class="small" style="margin-top:4px">O download começa direto. Prefere não instalar? <a href="https://github.com/domraes/Sysline-releases/releases/download/v0.1.10/Sysline-0.1.10-Windows.zip" style="color:inherit;text-decoration:underline">Baixe a versão portátil (.zip)</a>.</div>
     </div>
 
     <div class="shotwrap">
@@ -452,11 +457,14 @@ a{color:inherit}
   <div class="wrap">
     <span class="lbl" style="--c:#22D3EE;background:transparent">DOWNLOAD</span>
     <h2>Baixe o Sysline.</h2>
-    <a class="btn go" href="https://github.com/domraes/Sysline-releases/releases/download/v0.1.10/Sysline-Setup-0.1.10.exe">Baixar o instalador · versão 0.1.10</a>
+    <div class="dl">
+      <div class="dlb"><a class="btn go" href="https://github.com/domraes/Sysline-releases/releases/download/v0.1.10/Sysline-Setup-0.1.10.exe">Baixar o instalador</a><small><b>Recomendado.</b> Instala com atalhos, abre mais rápido e desinstala por completo.</small></div>
+      <div class="dlb"><a class="btn go2" href="https://github.com/domraes/Sysline-releases/releases/download/v0.1.10/Sysline-0.1.10-Windows.zip">Baixar a versão portátil</a><small>Arquivo .zip: extraia e abra o <b>Sysline.exe</b> de qualquer pasta, sem instalar.</small></div>
+    </div>
     <div class="meta">Versão 0.1.10 · atualizado em 25/12/2026 · Windows 10 ou 11 (64 bits) · não precisa instalar o .NET</div>
 
     
-    <div class="meta" style="margin-top:6px">O botão baixa o instalador <b>Sysline-Setup-0.1.10.exe</b> direto do GitHub. Prefere não instalar? <a href="https://github.com/domraes/Sysline-releases/releases/download/v0.1.10/Sysline-0.1.10-Windows.zip" style="color:#67E8F9">Versão portátil (.zip)</a> · <a href="https://github.com/domraes/Sysline-releases/releases/latest" style="color:#67E8F9">Página no GitHub</a></div>
+    <div class="meta" style="margin-top:6px">Os botões baixam direto do GitHub (<b>Sysline-Setup-0.1.10.exe</b> e <b>Sysline-0.1.10-Windows.zip</b>). <a href="https://github.com/domraes/Sysline-releases/releases/latest" style="color:#67E8F9">Ver a página da versão no GitHub</a></div>
 
     <div class="gcols">
       <div>
