@@ -9,8 +9,8 @@
   "feeds": [],
   "dropDefault": false,
   "setupUrl": "https://github.com/domraes/Sysline-releases/releases/download/v0.1.10/Sysline-Setup-0.1.10.exe",
-  "setupSha256": "F9A3F29A7AE11687E9A8D7ADED00289EDD59A8737CA96D4F8932DD9C891BFFD8",
-  "sig": "MEYCIQCHUH06tskdFDG1YUiLEUny3u9swVT/z+/oEi5IWJXs5gIhAO03rTJ1kVxEDCJPhSJx1xY+qonSrxVb2m9f2yVp1NuX",
-  "sig2": "MEUCIFqbGDGFAksu0a5xhiTrfZNbziqENoZwmSyjTCTRI/5vAiEAlgjxCWQyLEefps9OCZuh+K6tnBSu7eII2LysHgO5Pvc=",
-  "validSig": "MEUCIQC9nj89smYBnlAJ6jXVLDYTvNJciVb6PjOGHFbj9rdReAIgMw0YFsVDOnEGuAiZQiM62ezWaamj2YZYuPLln13f31E="
+  "setupSha256": "25356EAE6815DD0FECFCE729ECEC3D158E55F33B929026A8E37CB8EF0B235586",
+  "sig": "MEYCIQC2f994iCjLCppvBcmU9bQSNlULXtInePCniYwmMlunVgIhAJXw76H0TBUsQ7uMAK1tOYCiN0xjBzupYiJ2Ho7/lPIK",
+  "sig2": "MEUCIAtx9GfwPlLXsjMj5B1x6g+yLnqpvXmV8V4KjOEq6e9vAiEA0uBGnl3sj3nHbTtCkI8sshuQEhx0/cdqjSTRV5M7DAU=",
+  "validSig": "MEUCIQDVj7Fwe5T1dOB9IPhIpQm9lfO/4gt/oex0GHAM6x+wXwIgTaB1WGQDwcQJlAftY7kuDN6RlArsgaVolQ5sVVYiLb8="
 }
