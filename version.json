@@ -1,13 +1,13 @@
 {
-  "latest": "0.1.5-beta",
+  "latest": "0.1.6-beta",
   "minimum": "0.1.0-beta",
-  "url": "https://github.com/domraes/Sysline-releases/releases/download/v0.1.5-beta/Sysline-0.1.5-beta-Windows.zip",
-  "sha256": "3E9CC70BA8351867F472FB6D243B926FCDD4AE36651033C9B8C62BDF8D2EA885",
-  "notes": "• Nova janela de atualização, com a lista de novidades e uma barra mostrando o andamento\n• Tabela de revisão: agora dá para aumentar o texto e os elementos\n• Tabela de revisão: botão para mostrar todas as revisões de uma vez\n• Salvar ficou mais simples, com o novo formato de arquivo .sysline\n• Melhorias gerais e correções",
+  "url": "https://github.com/domraes/Sysline-releases/releases/download/v0.1.6-beta/Sysline-0.1.6-beta-Windows.zip",
+  "sha256": "0BD70A94877A1EE4FE44CB85D6D05996C67E5E5A84B350AADB443115279DD02D",
+  "notes": "• Desinstalar agora remove também os atalhos do Menu Iniciar e da Área de Trabalho\n• Textos e descrições ajustados para qualquer tipo de instalação, não só sistemas de bordo\n• Melhorias gerais e correções",
   "validUntil": "2028-02-01",
   "message": "",
   "feeds": [],
   "dropDefault": false,
-  "sig": "MEYCIQCr3p6losp73GCjOHm2vJDwnhf09+/I8jP8ChSEhVnXTQIhALhI0GHAmzLH/Zh+uiRVXLfUrcqSRFv/iOCWzFCfUX0k",
-  "validSig": "MEUCIGJTtZBy3rS8E+H4fCelg7Jli2OJw8wmjUksoMcvEFQ/AiEA2OIiIJjijUwmZYmJS1APcAyhrnwGcIB1D5qkZFJTTtY="
+  "sig": "MEUCIQC7xSs3s+igRz6DsTVvNypDQhKjIWCPdr0JwfNNFg5YbgIgIgg+f4V8QbryA2HhDbAWZXIT7pbUwTBgw8oMk39yXRI=",
+  "validSig": "MEUCIQC2xdb9Qj5ag+Gmt1yua51nJwyMkA6RZGRtkIklz/En7gIgYpuuAnbaihLkwTv9PVpcy/ALmwpkGZ0tk2lxBAX+ft8="
 }
