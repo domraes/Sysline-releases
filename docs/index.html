@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Sysline · Diagramas de sistemas offshore</title>
-<meta name="description" content="Sysline é um programa para Windows que monta o diagrama de sistemas offshore: equipamentos, portas e cabos, com vistas por sistema, áreas, revisões e exportação em PDF e HTML.">
-<meta property="og:title" content="Sysline · Diagramas de sistemas offshore">
+<title>Sysline · Diagramas de ligações de equipamentos</title>
+<meta name="description" content="Sysline é um programa para Windows que monta o diagrama de ligações: redes de escritório, salas de reunião, CFTV, data centers e qualquer instalação com equipamentos, portas e cabos, com vistas por sistema, áreas, revisões e exportação em PDF e HTML.">
+<meta property="og:title" content="Sysline · Diagramas de ligações de equipamentos">
 <meta property="og:description" content="Equipamentos, portas e cabos num só desenho. Troque de vista, siga as ligações e entregue em PDF.">
 <meta property="og:image" content="https://domraes.github.io/Sysline-releases/img/shot-app.jpg">
 <link rel="icon" href="img/icon.png">
@@ -123,7 +123,7 @@ a{color:inherit}
 
 /* ---------- ajustes (abas) ---------- */
 .tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:16px}
-.pimg{display:none}.pimg.on{display:block}
+.pimg,.uimg{display:none}.pimg.on,.uimg.on{display:block}
 .cap{font-size:14px;color:#4B5563;margin:12px 4px 0}
 
 /* ---------- entrega ---------- */
@@ -175,7 +175,7 @@ a{color:inherit}
   <div class="wrap">
     <img class="logo" src="img/logo_light.png" alt="Sysline"><span class="beta">BETA</span>
     <nav class="nav">
-      <a href="#vistas">Vistas</a><a href="#portas">Portas</a><a href="#foco">Foco</a><a href="#areas">Áreas</a><a href="#cabos">Cabos</a><a href="#revisoes">Revisões</a><a href="#ajustes">Ajustes</a><a href="#entrega">Entrega</a>
+      <a href="#usos">Usos</a><a href="#vistas">Vistas</a><a href="#portas">Portas</a><a href="#foco">Foco</a><a href="#areas">Áreas</a><a href="#cabos">Cabos</a><a href="#revisoes">Revisões</a><a href="#ajustes">Ajustes</a><a href="#entrega">Entrega</a>
     </nav>
     <a class="btn dark sm" href="#baixar">Baixar</a>
   </div>
@@ -193,9 +193,9 @@ a{color:inherit}
     <div class="in">
       <span class="lbl" style="--c:#2563EB">NET 1</span>
       <h1>O diagrama do sistema, do jeito que ele está <em>ligado</em> de verdade.</h1>
-      <p class="sub">Equipamentos, portas e cabos num desenho só. Mude de vista, siga as ligações e entregue em PDF sem redesenhar nada.</p>
+      <p class="sub">Rede do escritório, sala de reunião, CFTV, data center, palco ou embarcação. Equipamentos, portas e cabos num desenho só: mude de vista, siga as ligações e entregue em PDF sem redesenhar nada.</p>
       <div class="cta">
-        <a class="btn dark" href="#baixar">Baixar para Windows</a>
+        <a class="btn dark" href="https://github.com/domraes/Sysline-releases/releases/latest">Baixar para Windows</a>
         <a class="btn ghost" href="#vistas">Ver como funciona</a>
       </div>
       <div class="small">Beta · Windows 10 ou 11 · versão 0.1.5-beta</div>
@@ -205,7 +205,29 @@ a{color:inherit}
       <span class="tag up" style="left:13%">REV 0 · histórico de revisões</span>
       <span class="tag up" style="left:57%">Uma vista por sistema</span>
       <span class="tag up" style="left:93%">Áreas ligadas ou desligadas</span>
-      <div class="win"><img src="img/shot-app.jpg" width="1212" height="627" alt="Sysline mostrando um diagrama completo de navegação e vídeo, com áreas e cabos coloridos"></div>
+      <div class="win"><img src="img/shot-app.jpg" width="1600" height="776" alt="Sysline mostrando o diagrama de uma sala de reunião com vídeo, áudio, rede e energia, em áreas separadas"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ USOS ============ -->
+<section class="sec" id="usos">
+  <div class="wrap">
+    <span class="lbl" style="--c:#2563EB">NET 0</span>
+    <h2>Se tem equipamento e cabo, cabe no Sysline.</h2>
+    <p class="lead">O programa nasceu para sistemas de bordo, mas serve para qualquer instalação em que alguém precisa saber o que liga em quê. Escolha um exemplo:</p>
+    <div class="tabs" id="utabs" style="margin-top:22px">
+      <button class="vp on" data-i="0">Escritório / TI</button><button class="vp" data-i="1">Sala de reunião</button><button class="vp" data-i="2">Data center</button><button class="vp" data-i="3">CFTV</button>
+    </div>
+    <div class="win uimg on"><img src="img/uso-escritorio.jpg" width="1159" height="788" loading="lazy" alt="Rede de escritório: internet, firewall, switch, patch panel, PCs, monitores, Wi-Fi e impressora"></div>
+    <div class="win uimg"><img src="img/uso-reuniao.jpg" width="1600" height="776" loading="lazy" alt="Sala de reunião: notebooks, chaveador, splitter, TVs, projetor, microfones e caixa de som"></div>
+    <div class="win uimg"><img src="img/uso-datacenter.jpg" width="1422" height="850" loading="lazy" alt="Mini data center com servidores, no-break, PDU e link de fibra para outro prédio"></div>
+    <div class="win uimg"><img src="img/uso-cftv.jpg" width="1423" height="870" loading="lazy" alt="CFTV de uma loja: câmeras, splitter SDI, gravador, switch e firewall"></div>
+    <p class="cap" id="ucap">Da internet até cada PC: firewall, switch, patch panel, rede, vídeo e energia no mesmo desenho.</p>
+    <div class="more">
+      <div><b>Redes e TI</b><span>Racks, patch panels, switches e servidores, com a energia de cada um.</span></div>
+      <div><b>Áudio e vídeo</b><span>Salas, auditórios, eventos e estúdios, de HDMI e SDI a XLR.</span></div>
+      <div><b>Segurança e campo</b><span>CFTV, painéis elétricos, embarcações e instalações industriais.</span></div>
     </div>
   </div>
 </section>
@@ -232,7 +254,7 @@ a{color:inherit}
           <span class="sp"></span><span class="chip2 blue">▭ Áreas</span><span class="chip2">◎ Foco</span>
         </div>
         <div class="stage"><svg id="dg" viewBox="0 0 760 380" role="img" aria-label="Exemplo de diagrama com vistas"></svg>
-          <noscript><img src="img/crop-areas.jpg" alt="Diagrama com áreas"></noscript></div>
+          <noscript><img src="img/uso-escritorio.jpg" alt="Diagrama de rede de escritório"></noscript></div>
         <div class="stat"><span id="st1">9 equipamentos · 10 cabos</span><span id="st2">Vista: Geral</span></div>
       </div>
       <p class="hint">É de brincadeira, mas funciona como no programa. Clique nas abas e nos equipamentos.</p>
@@ -271,9 +293,9 @@ a{color:inherit}
     <h2>Foco: só o caminho que importa.</h2>
     <p class="lead">Clique num equipamento e o resto do diagrama esmaece. Aparece só o que está ligado nele, de ponta a ponta. É assim que se acha, no meio de 80 equipamentos, de onde vem o sinal daquele monitor.</p>
     <div class="shotwrap2">
-      <span class="tag pin side" style="left:80%;top:52%">Equipamento em foco</span>
-      <span class="tag pin dw" style="left:46%;top:38%">O que está ligado nele</span>
-      <div class="win"><img src="img/foco.jpg" width="1424" height="835" loading="lazy" alt="Monitor ROV em foco: o patch panel, o conversor e o monitor ficam em destaque e o resto do diagrama esmaece"></div>
+      <span class="tag pin dw" style="left:76%;top:40%">Equipamento em foco</span>
+      <span class="tag pin dw" style="left:40%;top:56%">O que está ligado nele</span>
+      <div class="win"><img src="img/foco.jpg" width="1123" height="655" loading="lazy" alt="PC Compras em foco: o switch, o patch panel e o monitor ficam em destaque e o resto do diagrama esmaece"></div>
     </div>
     <div class="more">
       <div><b>Ctrl + clique</b><span>Destaca o item e tudo o que está ligado a ele.</span></div>
@@ -287,9 +309,9 @@ a{color:inherit}
 <section class="sec" id="areas">
   <div class="wrap">
     <span class="lbl" style="--c:#0891B2">DAD 1</span>
-    <h2>A sala, a ponte, o container. Mostre onde cada coisa está.</h2>
+    <h2>A sala técnica, o andar, a loja. Mostre onde cada coisa está.</h2>
     <p class="lead">As áreas são os retângulos cinza atrás dos equipamentos. Dá para ligar e desligar todas de uma vez, e o nome da área se desvia sozinho quando um cabo passa por cima dele.</p>
-    <div class="win" style="margin-top:28px"><img src="img/shot-zoom.jpg" width="1242" height="928" loading="lazy" alt="Diagrama ampliado com as áreas Ilha Survey, Bridge, Control Van e Sala do Fiscal"></div>
+    <div class="win" style="margin-top:28px"><img src="img/uso-cftv.jpg" width="1423" height="870" loading="lazy" alt="Diagrama de CFTV de uma loja com as áreas Entrada, Estoque, Estacionamento, Caixa, Sala técnica, Frente de loja e Escritório"></div>
     <div class="more">
       <div><b>Áreas ligadas ou desligadas</b><span>Um botão na barra. Desligue para ver só os equipamentos e os cabos.</span></div>
       <div><b>O nome desvia dos cabos</b><span>Se um cabo ou equipamento passar por cima do nome da área, ele desliza para o lado.</span></div>
@@ -336,8 +358,8 @@ a{color:inherit}
         <div class="h">Tabela de revisão</div>
         <div class="r hd"><span>REV</span><span>Data</span><span>Responsável</span><span>Descrição</span></div>
         <div class="r"><b>REV 0</b><span>12/03</span><span>—</span><span>Emissão inicial</span></div>
-        <div class="r"><b>REV 1</b><span>28/03</span><span>—</span><span>Troca dos monitores da ponte</span></div>
-        <div class="r"><b>REV 2</b><span>09/04</span><span>—</span><span>Novo patch panel no container</span></div>
+        <div class="r"><b>REV 1</b><span>28/03</span><span>—</span><span>Troca dos monitores da sala</span></div>
+        <div class="r"><b>REV 2</b><span>09/04</span><span>—</span><span>Novo patch panel no rack</span></div>
       </div>
       <div class="rng"><span>Menor</span><input id="rs" type="range" min="70" max="190" value="100" aria-label="Tamanho da tabela"><span>Maior</span></div>
     </div>
@@ -455,16 +477,16 @@ a{color:inherit}
 (function(){
   var NS="http://www.w3.org/2000/svg", svg=document.getElementById('dg'); if(!svg) return;
   var COL={rede:'#2563EB',dados:'#0891B2',video:'#DB2777',ene:'#6B7280'};
-  var areas=[{t:'ILHA SURVEY',x:16,y:16,w:336,h:348},{t:'BRIDGE',x:372,y:16,w:372,h:172},{t:'CONTROL VAN',x:372,y:204,w:372,h:160}];
-  var N={ navipac:{n:'PC NAVIPAC',x:36,y:50,w:120,h:46,s:'#2563EB',k:['rede','video','dados']},
-          sw:{n:'SWITCH 24',x:36,y:150,w:120,h:46,s:'#0891B2',k:['rede','dados','ene']},
-          gyro:{n:'GYRO 1',x:200,y:260,w:100,h:46,s:'#7C3AED',k:['dados']},
-          ups:{n:'UPS ILHA',x:36,y:296,w:120,h:46,s:'#6B7280',k:['ene']},
-          apos:{n:'PC APOS',x:396,y:80,w:116,h:46,s:'#2563EB',k:['rede','video']},
+  var areas=[{t:'SALA DE TI',x:16,y:16,w:336,h:348},{t:'ESCRITÓRIO',x:372,y:16,w:372,h:172},{t:'RECEPÇÃO',x:372,y:204,w:372,h:160}];
+  var N={ navipac:{n:'SERVIDOR',x:36,y:50,w:120,h:46,s:'#2563EB',k:['rede','video','dados']},
+          sw:{n:'SWITCH',x:36,y:150,w:120,h:46,s:'#0891B2',k:['rede','dados','ene']},
+          gyro:{n:'IMPRESSORA',x:200,y:260,w:100,h:46,s:'#7C3AED',k:['dados']},
+          ups:{n:'NO-BREAK',x:36,y:296,w:120,h:46,s:'#6B7280',k:['ene']},
+          apos:{n:'PC RH',x:396,y:80,w:116,h:46,s:'#2563EB',k:['rede','video']},
           mon1:{n:'Monitor 1',x:600,y:50,w:116,h:40,d:1,k:['video']},
           mon2:{n:'Monitor 2',x:600,y:110,w:116,h:40,d:1,k:['video']},
-          dvr:{n:'PC DVR',x:396,y:250,w:116,h:46,s:'#2563EB',k:['rede','video','ene']},
-          monr:{n:'Monitor ROV',x:600,y:253,w:116,h:40,d:1,k:['video']} };
+          dvr:{n:'PC RECEPÇÃO',x:396,y:250,w:116,h:46,s:'#2563EB',k:['rede','video','ene']},
+          monr:{n:'TV recepção',x:600,y:253,w:116,h:40,d:1,k:['video']} };
   var C=[ {k:'rede',a:'sw',b:'apos',p:[[156,164],[262,164],[262,103],[396,103]],l:['NET 1',262,134]},
           {k:'rede',a:'navipac',b:'sw',p:[[96,96],[96,150]]},
           {k:'rede',a:'sw',b:'dvr',p:[[156,184],[310,184],[310,273],[396,273]],l:['NET 2',310,230]},
@@ -512,6 +534,18 @@ a{color:inherit}
 /* ===== tamanho da tabela de revisão ===== */
 (function(){var r=document.getElementById('rs'),t=document.getElementById('rv');if(!r)return;
   r.addEventListener('input',function(){t.style.setProperty('--s',r.value/100)})})();
+
+/* ===== abas dos usos ===== */
+(function(){var tabs=document.getElementById('utabs');if(!tabs)return;
+  var caps=['Da internet até cada PC: firewall, switch, patch panel, rede, vídeo e energia no mesmo desenho.',
+            'Vídeo, áudio e rede da sala: do notebook ao projetor, aos microfones e ao corredor.',
+            'Servidores, no-break e PDU, e a fibra que leva a rede para o outro prédio.',
+            'Câmeras, gravador, TV de monitoramento e a energia da sala técnica, separados por área da loja.'];
+  var imgs=document.querySelectorAll('.uimg');
+  tabs.addEventListener('click',function(e){var b=e.target.closest('.vp');if(!b)return;var i=+b.dataset.i;
+    [].forEach.call(tabs.children,function(x){x.classList.toggle('on',x===b)});
+    [].forEach.call(imgs,function(m,j){m.classList.toggle('on',j===i)});
+    document.getElementById('ucap').textContent=caps[i]})})();
 
 /* ===== abas dos ajustes ===== */
 (function(){var tabs=document.getElementById('ptabs');if(!tabs)return;
