@@ -1,13 +1,13 @@
 {
-  "latest": "0.1.0-beta",
+  "latest": "0.1.3-beta",
   "minimum": "0.1.0-beta",
-  "url": "https://github.com/domraes/Sysline-releases/releases/download/v0.1.0-beta/Sysline-0.1.0-beta-Windows.zip",
-  "sha256": "E92D7C5DED1A0D499E51249771871AB1DE4942E62C65B3793D4D494581FF13EF",
-  "notes": "Primeira versão com atualização automática.",
+  "url": "https://github.com/domraes/Sysline-releases/releases/download/v0.1.3-beta/Sysline-0.1.3-beta-Windows.zip",
+  "sha256": "A3F47324759DECD2E2CE94878A514825D0888CBCC2E6595FAD79BFE895FF1D9B",
+  "notes": "Novo instalador: dê duplo clique no Sysline.exe e clique em Instalar (sem arquivos .bat). Diagramas novos são salvos como .sysline. Publicação assinada.",
   "validUntil": "2028-02-01",
   "message": "",
   "feeds": [],
   "dropDefault": false,
-  "sig": "",
-  "validSig": ""
+  "sig": "MEUCIHDuQOgDhpGFe2QF5X+vVtk+jiya5dIc1TGyoZi2IUmzAiEA0xqcPaALnsOKOu7MzSRrhHNKYfP/yEw6h+iwllDCoaw=",
+  "validSig": "MEYCIQC7NjCvel2/aLEBtEzANK7P2saknO4uxDIDrXCBYsIrwQIhAOOeiit+CfPzIE8QpZGgCGrPXT7kVwEyfqSyd79P7uBT"
 }
