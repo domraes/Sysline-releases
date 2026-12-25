@@ -4,74 +4,445 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Sysline · Diagramas de sistemas offshore</title>
-<meta name="description" content="Sysline: programa para Windows que monta diagramas de sistemas offshore, com equipamentos, portas e cabos.">
+<meta name="description" content="Sysline é um programa para Windows que monta o diagrama de sistemas offshore: equipamentos, portas e cabos, com vistas por sistema, áreas, revisões e exportação em PDF e HTML.">
+<meta property="og:title" content="Sysline · Diagramas de sistemas offshore">
+<meta property="og:description" content="Equipamentos, portas e cabos num só desenho. Troque de vista, siga as ligações e entregue em PDF.">
+<meta property="og:image" content="https://domraes.github.io/Sysline-releases/img/shot-app.jpg">
+<link rel="icon" href="img/icon.png">
 <style>
-  :root{--bg:#fff;--fg:#111827;--mut:#6B7280;--card:#F3F4F6;--line:#E5E7EB;--acc:#0891B2;--btn:#111827;--btnfg:#fff}
-  @media (prefers-color-scheme:dark){:root{--bg:#0B1220;--fg:#F3F4F6;--mut:#9CA3AF;--card:#111A2E;--line:#1F2A44;--acc:#22D3EE;--btn:#22D3EE;--btnfg:#0B1220}}
-  *{box-sizing:border-box}
-  body{margin:0;font-family:"Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;background:var(--bg);color:var(--fg);line-height:1.6}
-  .wrap{max-width:920px;margin:0 auto;padding:0 22px}
-  header{padding:28px 0 0}
-  .logo-l{display:block;height:54px}.logo-d{display:none;height:54px}
-  @media (prefers-color-scheme:dark){.logo-l{display:none}.logo-d{display:block}}
-  .hero{padding:56px 0 40px}
-  .tag{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.06em;color:var(--acc);border:1px solid var(--acc);border-radius:999px;padding:2px 10px;margin-bottom:14px}
-  h1{font-size:clamp(30px,5vw,46px);line-height:1.15;margin:0 0 14px}
-  .lead{font-size:19px;color:var(--mut);max-width:640px;margin:0 0 26px}
-  .btn{display:inline-block;background:var(--btn);color:var(--btnfg);padding:13px 26px;border-radius:10px;font-weight:700;text-decoration:none}
-  .btn:hover{opacity:.9}
-  .sub{font-size:13px;color:var(--mut);margin-top:10px}
-  h2{font-size:24px;margin:44px 0 16px}
-  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px}
-  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px}
-  .card h3{margin:0 0 6px;font-size:17px}.card p{margin:0;color:var(--mut);font-size:15px}
-  ol{padding-left:22px}li{margin:6px 0}
-  .note{background:var(--card);border-left:4px solid var(--acc);padding:12px 16px;border-radius:8px;color:var(--mut);font-size:15px}
-  footer{margin:56px 0 30px;padding-top:20px;border-top:1px solid var(--line);color:var(--mut);font-size:14px}
-  a{color:var(--acc)}
+:root{
+  --bg:#F6F7F9; --card:#fff; --line:#E5E7EB; --ink:#111827; --mut:#6B7280; --soft:#F3F4F6;
+  --rede:#2563EB; --dados:#0891B2; --video:#DB2777; --ene:#DC2626; --serial:#7C3AED; --fibra:#F59E0B; --sub:#0E7490;
+  --amber-bg:#FEF3C7; --amber-fg:#92400E; --amber:#F59E0B;
+  --r:14px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:78px}
+body{margin:0;font-family:"Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;color:var(--ink);line-height:1.55;
+  background:var(--bg) radial-gradient(#CBD0D8 1px,transparent 1.2px) 0 0/22px 22px;-webkit-font-smoothing:antialiased}
+img{max-width:100%;height:auto;display:block}
+a{color:inherit}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+.mono{font-family:ui-monospace,"Cascadia Mono",Consolas,monospace}
+
+/* ---------- barra de cima (igual à barra do programa) ---------- */
+.top{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;gap:18px;height:62px}
+.top img.logo{height:42px}
+.beta{font-size:10px;font-weight:800;letter-spacing:.04em;background:var(--amber-bg);color:var(--amber-fg);padding:2px 7px;border-radius:5px}
+.nav{display:flex;gap:6px;margin:0 auto;overflow-x:auto;scrollbar-width:none}
+.nav a{white-space:nowrap;text-decoration:none;font-size:14px;padding:7px 13px;border-radius:8px;background:var(--soft);color:#374151}
+.nav a:hover{background:#E5E7EB}
+.btn{display:inline-flex;align-items:center;gap:8px;text-decoration:none;font-weight:700;border-radius:10px;padding:12px 22px;border:0;cursor:pointer;font-size:15px;font-family:inherit}
+.btn.dark{background:var(--ink);color:#fff}.btn.dark:hover{background:#000}
+.btn.ghost{background:#fff;color:var(--ink);border:1px solid #D1D5DB}.btn.ghost:hover{background:var(--soft)}
+.btn.sm{padding:8px 16px;font-size:14px}
+@media(max-width:860px){.nav{display:none}.top .wrap{justify-content:space-between}}
+
+/* ---------- etiqueta de cabo (como no diagrama) ---------- */
+.lbl{display:inline-block;font:700 11px/1 ui-monospace,Consolas,monospace;color:var(--c);background:#fff;border:1.5px solid var(--c);border-radius:999px;padding:4px 9px;letter-spacing:.03em}
+.sec{padding:84px 0 20px}
+.sec h2{font-size:clamp(28px,4vw,40px);line-height:1.12;margin:12px 0 14px;letter-spacing:-.02em}
+.sec p.lead{font-size:18px;color:#4B5563;margin:0 0 18px;max-width:560px}
+.cols{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:44px;align-items:center}
+.cols.rev{grid-template-columns:minmax(0,7fr) minmax(0,5fr)}
+.cols.rev .txt{order:2}
+@media(max-width:900px){.cols,.cols.rev{grid-template-columns:1fr;gap:26px}.cols.rev .txt{order:0}}
+.ticks{list-style:none;padding:0;margin:18px 0 0;display:grid;gap:10px}
+.ticks li{position:relative;padding-left:26px;color:#374151}
+.ticks li::before{content:"";position:absolute;left:0;top:.5em;width:14px;height:2px;background:var(--c,var(--dados))}
+.ticks li::after{content:"";position:absolute;left:12px;top:calc(.5em - 3px);width:8px;height:8px;border-radius:50%;background:var(--c,var(--dados))}
+.ticks b{color:var(--ink)}
+
+/* ---------- janela (print do programa) ---------- */
+.win{border-radius:12px;overflow:hidden;background:#fff;box-shadow:0 0 0 1px rgba(17,24,39,.1),0 28px 50px -22px rgba(17,24,39,.38)}
+.win img{width:100%;height:auto}
+
+/* ---------- topo / hero ---------- */
+.hero{position:relative;padding:62px 0 70px;overflow:hidden}
+.hero .lines{position:absolute;left:0;top:0;width:100%;height:560px;pointer-events:none}
+.hero .lines path{fill:none;stroke-width:2.5;stroke-dasharray:7 9;animation:flow 1.4s linear infinite;opacity:.55}
+.hero .lines circle{opacity:.8}
+@keyframes flow{to{stroke-dashoffset:-16}}
+@media(prefers-reduced-motion:reduce){.hero .lines path{animation:none}html{scroll-behavior:auto}}
+.hero .in{position:relative;text-align:center;max-width:900px;margin:0 auto}
+.hero h1{font-size:clamp(32px,5.2vw,56px);line-height:1.05;letter-spacing:-.03em;margin:16px 0 18px}
+.hero h1 em{font-style:normal;background:linear-gradient(transparent 62%,rgba(219,39,119,.28) 62%)}
+.hero p.sub{font-size:clamp(17px,2.2vw,20px);color:#4B5563;margin:0 auto 26px;max-width:620px}
+.hero .cta{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.hero .small{font-size:13px;color:var(--mut);margin-top:14px}
+.shotwrap{position:relative;max-width:1060px;margin:64px auto 40px}
+.tag{position:absolute;background:var(--ink);color:#fff;font-size:12px;font-weight:600;padding:5px 10px;border-radius:7px;white-space:nowrap;transform:translateX(-50%);z-index:2}
+.tag::after{content:"";position:absolute;left:50%;margin-left:-5px;border:5px solid transparent}
+.tag.up{top:-38px}.tag.up::after{top:100%;border-top-color:var(--ink)}
+.tag.dn{bottom:-38px}.tag.dn::after{bottom:100%;border-bottom-color:var(--ink)}
+@media(max-width:760px){.tag{display:none}.shotwrap{margin:36px auto 10px}}
+
+/* ---------- demonstração interativa ---------- */
+.demo{background:#fff;border:1px solid var(--line);border-radius:var(--r);box-shadow:0 20px 40px -26px rgba(17,24,39,.35);overflow:hidden}
+.bar{display:flex;gap:6px;align-items:center;padding:10px 12px;border-bottom:1px solid var(--line);background:#fff;flex-wrap:wrap}
+.vp{border:0;background:var(--soft);color:#374151;padding:7px 14px;border-radius:8px;font:600 14px "Segoe UI",system-ui,sans-serif;cursor:pointer}
+.vp:hover{background:#E5E7EB}
+.vp.on{background:var(--ink);color:#fff}
+.bar .sp{flex:1}
+.chip2{font-size:13px;padding:6px 11px;border-radius:7px;border:1px solid #D1D5DB;background:#F9FAFB;color:#374151}
+.chip2.blue{background:#DBEAFE;border-color:var(--rede);color:#1E3A8A}
+.stage{background:#F6F7F9 radial-gradient(#D1D5DB 1px,transparent 1.2px) 0 0/18px 18px;padding:6px}
+.stage svg{width:100%;height:auto;display:block}
+.stat{display:flex;justify-content:space-between;gap:10px;padding:8px 14px;border-top:1px solid var(--line);font-size:12.5px;color:var(--mut);background:#fff;flex-wrap:wrap}
+.node,.cab{transition:opacity .25s}
+.node{cursor:pointer}
+.dim{opacity:.1}
+.hint{font-size:13px;color:var(--mut);margin:10px 2px 0}
+
+/* ---------- avisos sobre os prints ---------- */
+.shot2{position:relative}
+
+/* ---------- tabela de revisão (simulada) ---------- */
+.revwrap{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:22px;box-shadow:0 20px 40px -26px rgba(17,24,39,.35)}
+.revbtn{display:inline-block;background:var(--amber-bg);color:var(--amber-fg);border:1px solid var(--amber);font-weight:800;border-radius:6px;padding:4px 11px;font-size:14px}
+.rv{--s:1;margin-top:16px;border:1.2px solid #0B5F7A;border-radius:7px;background:#fff;overflow:hidden;width:100%}
+.rv .h{background:rgba(11,95,122,.13);color:#0B5F7A;font-weight:800;padding:calc(6px*var(--s)) calc(10px*var(--s));font-size:calc(13px*var(--s))}
+.rv .r{display:grid;grid-template-columns:.7fr 1.2fr 1.4fr 3fr;gap:calc(8px*var(--s));padding:calc(5px*var(--s)) calc(10px*var(--s));font-size:calc(12px*var(--s));border-top:1px solid #F0F1F3}
+.rv .r.hd{color:#6B7280;font-weight:700;border-top:0;font-size:calc(10.5px*var(--s))}
+.rv .r b{font-weight:800}
+.rng{display:flex;align-items:center;gap:12px;margin-top:18px;font-size:13px;color:var(--mut)}
+.rng input{flex:1;accent-color:var(--ink)}
+
+/* ---------- ajustes (abas) ---------- */
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:16px}
+.pimg{display:none}.pimg.on{display:block}
+.cap{font-size:14px;color:#4B5563;margin:12px 4px 0}
+
+/* ---------- entrega ---------- */
+.paper{max-width:430px;margin:0 auto;background:#fff;padding:14px;border-radius:6px;box-shadow:0 0 0 1px rgba(17,24,39,.08),0 30px 50px -24px rgba(17,24,39,.45);transform:rotate(-1.6deg)}
+.out{display:grid;gap:12px;margin-top:20px}
+.out div{background:#fff;border:1px solid var(--line);border-left:4px solid var(--c);border-radius:10px;padding:12px 16px}
+.out b{display:block}.out span{color:#4B5563;font-size:15px}
+
+/* ---------- e mais ---------- */
+.more{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin-top:26px}
+.more div{background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px 18px}
+.more b{display:block;margin-bottom:4px}.more span{font-size:15px;color:#4B5563}
+
+/* ---------- baixar ---------- */
+.get{margin:90px 0 0;background:var(--ink);color:#fff;border-radius:22px 22px 0 0;padding:64px 0 40px;position:relative;overflow:hidden}
+.get::before{content:"";position:absolute;inset:0;background:radial-gradient(rgba(255,255,255,.09) 1px,transparent 1.2px) 0 0/22px 22px}
+.get .wrap{position:relative}
+.get h2{font-size:clamp(28px,4vw,42px);margin:10px 0 10px;letter-spacing:-.02em}
+.get .btn.go{background:#22D3EE;color:#0B1220;font-size:17px;padding:15px 30px}
+.get .btn.go:hover{background:#67E8F9}
+.get .meta{color:#9CA3AF;font-size:14px;margin-top:12px}
+.gcols{display:grid;grid-template-columns:1fr 1fr;gap:40px;margin-top:40px}
+@media(max-width:800px){.gcols{grid-template-columns:1fr}}
+.get h3{font-size:16px;margin:0 0 12px;color:#E5E7EB}
+.steps{counter-reset:s;list-style:none;padding:0;margin:0;display:grid;gap:12px}
+.steps li{counter-increment:s;position:relative;padding-left:44px;color:#D1D5DB}
+.steps li::before{content:counter(s);position:absolute;left:0;top:-2px;width:30px;height:30px;border-radius:50%;border:2px solid #22D3EE;color:#22D3EE;display:grid;place-items:center;font-weight:800;font-size:14px}
+.news{list-style:none;padding:0;margin:0;display:grid;gap:8px;color:#D1D5DB}
+.news li{padding-left:20px;position:relative}
+.news li::before{content:"";position:absolute;left:0;top:.62em;width:8px;height:8px;border-radius:50%;background:#22D3EE}
+.warn{margin-top:22px;background:rgba(255,255,255,.07);border-left:3px solid var(--amber);padding:12px 16px;border-radius:8px;color:#D1D5DB;font-size:14.5px}
+.contact{margin-top:42px;padding-top:24px;border-top:1px solid rgba(255,255,255,.14);display:flex;gap:18px 34px;flex-wrap:wrap;color:#D1D5DB;font-size:15px}
+.contact a{color:#67E8F9}
+.foot{font-size:13px;color:#9CA3AF;margin-top:26px}
 </style>
 </head>
 <body>
-<div class="wrap">
-  <header>
-    <img class="logo-l" alt="Sysline" src="https://raw.githubusercontent.com/domraes/Sysline-releases/main/assets/logo_light.png">
-    <img class="logo-d" alt="Sysline" src="https://raw.githubusercontent.com/domraes/Sysline-releases/main/assets/logo_dark.png">
-  </header>
 
-  <section class="hero">
-    <span class="tag">BETA</span>
-    <h1>Diagramas de sistemas offshore, do jeito que a equipe usa.</h1>
-    <p class="lead">Monte equipamentos, portas e cabos num só lugar, veja cada sistema separado (vídeo, rede, dados e elétrico) e leve o diagrama pronto em PDF ou HTML.</p>
-    <a class="btn" href="https://github.com/domraes/Sysline-releases/releases/latest">Baixar para Windows</a>
-    <div class="sub">Gratuito durante a Beta · Windows 10 ou 11 (64 bits) · não precisa instalar o .NET</div>
-  </section>
-
-  <h2>O que ele faz</h2>
-  <div class="grid">
-    <div class="card"><h3>Equipamentos e portas</h3><p>Biblioteca de equipamentos com marca, modelo e número de série, e portas que você posiciona e nomeia.</p></div>
-    <div class="card"><h3>Cabos por sistema</h3><p>Ligue as portas com cabos de vídeo, rede, dados e elétrico, e filtre por vista para enxergar um sistema de cada vez.</p></div>
-    <div class="card"><h3>Áreas e revisões</h3><p>Agrupe por local (ponte, sala de controle…) e acompanhe as versões do diagrama com a tabela de revisão.</p></div>
-    <div class="card"><h3>Modo edição e visualização</h3><p>Edite com calma e depois apresente em modo de visualização, sem mexer sem querer.</p></div>
-    <div class="card"><h3>PDF e HTML</h3><p>Exporte o diagrama e a lista de equipamentos para compartilhar com quem não tem o programa.</p></div>
-    <div class="card"><h3>Atualiza sozinho</h3><p>Ao abrir, o Sysline avisa quando há versão nova e atualiza com um clique.</p></div>
+<header class="top">
+  <div class="wrap">
+    <img class="logo" src="img/logo_light.png" alt="Sysline"><span class="beta">BETA</span>
+    <nav class="nav">
+      <a href="#vistas">Vistas</a><a href="#areas">Áreas</a><a href="#cabos">Cabos</a><a href="#revisoes">Revisões</a><a href="#ajustes">Ajustes</a><a href="#entrega">Entrega</a>
+    </nav>
+    <a class="btn dark sm" href="#baixar">Baixar</a>
   </div>
+</header>
 
-  <h2>Como instalar</h2>
-  <ol>
-    <li>Baixe o arquivo <strong>.zip</strong> na página de downloads e extraia.</li>
-    <li>Dê duplo clique em <strong>Sysline.exe</strong> e escolha <strong>Instalar</strong>.</li>
-    <li>Pronto: abra pelo atalho. Seus diagramas são salvos como arquivos <strong>.sysline</strong>.</li>
-  </ol>
-  <p class="note">Se o Windows mostrar um aviso azul na primeira vez, clique em <strong>Mais informações</strong> e depois em <strong>Executar assim mesmo</strong>. Ele aparece porque o programa é novo e ainda não tem certificado pago de editor.</p>
+<!-- ============ TOPO ============ -->
+<section class="hero">
+  <svg class="lines" viewBox="0 0 1200 560" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <path d="M0 96 H96 V210 H176" stroke="#2563EB"/><circle cx="176" cy="210" r="5" fill="#2563EB"/>
+    <path d="M0 300 H54 V380 H120" stroke="#DB2777"/><circle cx="120" cy="380" r="5" fill="#DB2777"/>
+    <path d="M1200 84 H1132 V190 H1064" stroke="#0891B2"/><circle cx="1064" cy="190" r="5" fill="#0891B2"/>
+    <path d="M1200 300 H1150 V384 H1096" stroke="#F59E0B"/><circle cx="1096" cy="384" r="5" fill="#F59E0B"/>
+  </svg>
+  <div class="wrap">
+    <div class="in">
+      <span class="lbl" style="--c:#2563EB">NET 1</span>
+      <h1>O diagrama do sistema, do jeito que ele está <em>ligado</em> de verdade.</h1>
+      <p class="sub">Equipamentos, portas e cabos num desenho só. Mude de vista, siga as ligações e entregue em PDF sem redesenhar nada.</p>
+      <div class="cta">
+        <a class="btn dark" href="#baixar">Baixar para Windows</a>
+        <a class="btn ghost" href="#vistas">Ver como funciona</a>
+      </div>
+      <div class="small">Beta · Windows 10 ou 11 · versão 0.1.5-beta</div>
+    </div>
 
-  <h2>Versão Beta</h2>
-  <p>O Sysline está em fase Beta, e sua opinião ajuda a melhorá-lo. Para sugestões, problemas ou para falar da versão Oficial, fale comigo:</p>
-  <p><strong>Davi Moraes</strong><br>
-    <a href="https://br.linkedin.com/in/domraes">LinkedIn</a> ·
-    <a href="mailto:daviol123@hotmail.com">daviol123@hotmail.com</a> ·
-    <a href="https://wa.me/5522998818364">+55 22 99881-8364</a></p>
+    <div class="shotwrap">
+      <span class="tag up" style="left:13%">REV 0 · histórico de revisões</span>
+      <span class="tag up" style="left:57%">Uma vista por sistema</span>
+      <span class="tag up" style="left:93%">Áreas ligadas ou desligadas</span>
+      <div class="win"><img src="img/shot-app.jpg" width="1212" height="627" alt="Sysline mostrando um diagrama completo de navegação e vídeo, com áreas e cabos coloridos"></div>
+    </div>
+  </div>
+</section>
 
-  <footer>© Davi Moraes · Sysline (Beta) · <a href="https://github.com/domraes/Sysline-releases/releases">Todas as versões</a></footer>
-</div>
+<!-- ============ VISTAS (demo) ============ -->
+<section class="sec" id="vistas">
+  <div class="wrap cols">
+    <div class="txt">
+      <span class="lbl" style="--c:#DB2777">VID 1</span>
+      <h2>Cada sistema na sua vista.</h2>
+      <p class="lead">Vídeo, rede, dados e elétrico moram no mesmo diagrama. Você só escolhe o que quer enxergar, em vez de manter cinco desenhos que nunca batem.</p>
+      <ul class="ticks">
+        <li style="--c:#DB2777"><b>Mexeu num cabo, mudou em todas as vistas.</b> É um desenho só.</li>
+        <li style="--c:#2563EB"><b>Clique num equipamento</b> e tudo o que está ligado nele acende. No programa é Ctrl + clique.</li>
+        <li style="--c:#0891B2">Cada tipo de cabo tem a sua cor e o seu código: NET, VID, DAD, ENE…</li>
+      </ul>
+    </div>
+    <div>
+      <div class="demo">
+        <div class="bar" id="vbar">
+          <button class="vp on" data-v="geral">Geral</button><button class="vp" data-v="video">Vídeo</button><button class="vp" data-v="rede">Rede</button><button class="vp" data-v="dados">Dados</button><button class="vp" data-v="ene">Elétrico</button>
+          <span class="sp"></span><span class="chip2 blue">▭ Áreas</span><span class="chip2">◎ Foco</span>
+        </div>
+        <div class="stage"><svg id="dg" viewBox="0 0 760 380" role="img" aria-label="Exemplo de diagrama com vistas"></svg>
+          <noscript><img src="img/crop-areas.jpg" alt="Diagrama com áreas"></noscript></div>
+        <div class="stat"><span id="st1">9 equipamentos · 10 cabos</span><span id="st2">Vista: Geral</span></div>
+      </div>
+      <p class="hint">É de brincadeira, mas funciona como no programa. Clique nas abas e nos equipamentos.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ÁREAS ============ -->
+<section class="sec" id="areas">
+  <div class="wrap">
+    <span class="lbl" style="--c:#0891B2">DAD 1</span>
+    <h2>A sala, a ponte, o container. Mostre onde cada coisa está.</h2>
+    <p class="lead">As áreas são os retângulos cinza atrás dos equipamentos. Dá para ligar e desligar todas de uma vez, e o nome da área se desvia sozinho quando um cabo passa por cima dele.</p>
+    <div class="win" style="margin-top:28px"><img src="img/shot-zoom.jpg" width="1242" height="928" loading="lazy" alt="Diagrama ampliado com as áreas Ilha Survey, Bridge, Control Van e Sala do Fiscal"></div>
+    <div class="more">
+      <div><b>Áreas ligadas ou desligadas</b><span>Um botão na barra. Desligue para ver só os equipamentos e os cabos.</span></div>
+      <div><b>Foco</b><span>Destaca o que está ligado ao item clicado e esmaece o resto. Útil em diagrama grande.</span></div>
+      <div><b>Zoom que acompanha</b><span>Afastado, o texto cresce para continuar legível. Perto, mostra as portas e os rótulos.</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CABOS ============ -->
+<section class="sec" id="cabos">
+  <div class="wrap cols rev">
+    <div class="txt">
+      <span class="lbl" style="--c:#7C3AED">SER 1</span>
+      <h2>Passe o mouse no cabo e veja os dois lados.</h2>
+      <p class="lead">Uma dica discreta no canto da tela mostra o que está ligado, sem abrir nada.</p>
+      <ul class="ticks">
+        <li style="--c:#7C3AED"><b>Pontas reais.</b> Se o cabo passa por um patch panel, a dica mostra o equipamento do outro lado, e não só o patch.</li>
+        <li style="--c:#2563EB">Código, tipo, rótulo, portas, marca, modelo e número de série. Você escolhe o que aparece.</li>
+        <li style="--c:#F59E0B">O programa tenta não cruzar os cabos. Em diagrama enorme, dá para desligar e ficar mais rápido.</li>
+      </ul>
+    </div>
+    <div class="shot2">
+      <div class="win"><img src="img/prefs-interacao.jpg" width="1026" height="776" loading="lazy" alt="Preferências de interação: o que a dica do cabo mostra"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ REVISÕES ============ -->
+<section class="sec" id="revisoes">
+  <div class="wrap cols">
+    <div class="txt">
+      <span class="lbl" style="--c:#F59E0B">REV 1</span>
+      <h2>REV 0, REV 1, REV 2… e a tabela dentro do desenho.</h2>
+      <p class="lead">Cada versão do diagrama fica guardada. A tabela de revisão pode entrar no próprio desenho, como na folha de um projeto.</p>
+      <ul class="ticks">
+        <li style="--c:#F59E0B"><b>Um clique em REV</b> mostra o histórico, com data e responsável.</li>
+        <li style="--c:#0B5F7A"><b>Tamanho ajustável.</b> Texto, colunas e linhas crescem juntos. Teste ao lado.</li>
+        <li style="--c:#7C3AED">Os arquivos novos são <b>.sysline</b>. Os .svd antigos continuam abrindo.</li>
+      </ul>
+    </div>
+    <div class="revwrap">
+      <span class="revbtn">🕘 REV 2</span>
+      <div class="rv" id="rv">
+        <div class="h">Tabela de revisão</div>
+        <div class="r hd"><span>REV</span><span>Data</span><span>Responsável</span><span>Descrição</span></div>
+        <div class="r"><b>REV 0</b><span>12/03</span><span>—</span><span>Emissão inicial</span></div>
+        <div class="r"><b>REV 1</b><span>28/03</span><span>—</span><span>Troca dos monitores da ponte</span></div>
+        <div class="r"><b>REV 2</b><span>09/04</span><span>—</span><span>Novo patch panel no container</span></div>
+      </div>
+      <div class="rng"><span>Menor</span><input id="rs" type="range" min="70" max="190" value="100" aria-label="Tamanho da tabela"><span>Maior</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ AJUSTES ============ -->
+<section class="sec" id="ajustes">
+  <div class="wrap cols">
+    <div class="txt">
+      <span class="lbl" style="--c:#0E7490">SUB 1</span>
+      <h2>Deixe com a cara da sua empresa.</h2>
+      <p class="lead">Quase tudo tem um botão: tamanho de texto, como as portas aparecem, a cor de cada tipo de cabo. Vale para o projeto ou para todos os seus projetos.</p>
+      <ul class="ticks">
+        <li style="--c:#0E7490">Portas na borda, em faixa ou dentro do equipamento.</li>
+        <li style="--c:#2563EB">Prefixo ETH 1, ou só 1, 2, 3.</li>
+        <li style="--c:#DB2777">Cores para Rede, Dados, Serial, Vídeo, Energia, Fibra, Sinal, Áudio e Subsea.</li>
+      </ul>
+    </div>
+    <div>
+      <div class="tabs" id="ptabs">
+        <button class="vp on" data-i="0">Aparência</button><button class="vp" data-i="1">Equipamentos</button><button class="vp" data-i="2">Interação</button><button class="vp" data-i="3">Cores</button>
+      </div>
+      <div class="win pimg on"><img src="img/prefs-aparencia.jpg" width="1026" height="767" loading="lazy" alt="Preferências: aparência"></div>
+      <div class="win pimg"><img src="img/prefs-equipamentos.jpg" width="1037" height="795" loading="lazy" alt="Preferências: equipamentos novos"></div>
+      <div class="win pimg"><img src="img/prefs-interacao.jpg" width="1026" height="776" loading="lazy" alt="Preferências: interação"></div>
+      <div class="win pimg"><img src="img/prefs-cores.jpg" width="1022" height="793" loading="lazy" alt="Preferências: cores e roteamento"></div>
+      <p class="cap" id="pcap">Fonte, tamanho do nome, do código e do ícone. A pré-visualização muda na hora.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ENTREGA ============ -->
+<section class="sec" id="entrega">
+  <div class="wrap cols rev">
+    <div class="txt">
+      <span class="lbl" style="--c:#2563EB">NET 2</span>
+      <h2>Pronto para entregar.</h2>
+      <p class="lead">Quem recebe não precisa ter o programa.</p>
+      <div class="out">
+        <div style="--c:#DB2777"><b>PDF</b><span>O diagrama, a lista de equipamentos com marca, modelo e série, e a tabela de revisões.</span></div>
+        <div style="--c:#0891B2"><b>HTML</b><span>Abre no navegador, com zoom e arrasto, de qualquer computador.</span></div>
+      </div>
+    </div>
+    <div class="paper"><img src="img/shot-export.jpg" width="821" height="932" loading="lazy" alt="Diagrama exportado, sem a interface do programa"></div>
+  </div>
+</section>
+
+<!-- ============ E MAIS ============ -->
+<section class="sec">
+  <div class="wrap">
+    <h2>E o resto do dia a dia.</h2>
+    <div class="more">
+      <div><b>Biblioteca de equipamentos</b><span>Monitores, switches, conversores, PCs, patch panels. Cada um com as portas certas.</span></div>
+      <div><b>Aba de equipamentos</b><span>Lista com marca, modelo, número de série e quantas portas estão em uso.</span></div>
+      <div><b>Copiar e colar atributos</b><span>Acertou um equipamento? Aplique o mesmo tamanho e estilo nos outros.</span></div>
+      <div><b>Edição e visualização</b><span>Na visualização ninguém arrasta nada sem querer.</span></div>
+      <div><b>Projetos recentes</b><span>A tela inicial abre direto no último diagrama.</span></div>
+      <div><b>Atualiza sozinho</b><span>Quando sai versão nova, o programa avisa e atualiza com um clique.</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ BAIXAR ============ -->
+<section class="get" id="baixar">
+  <div class="wrap">
+    <span class="lbl" style="--c:#22D3EE;background:transparent">DOWNLOAD</span>
+    <h2>Baixe o Sysline.</h2>
+    <a class="btn go" href="https://github.com/domraes/Sysline-releases/releases/latest">Baixar a versão 0.1.5-beta</a>
+    <div class="meta">Beta · atualizado em 25/12/2026 · Windows 10 ou 11 (64 bits) · não precisa instalar o .NET</div>
+
+    <div class="gcols">
+      <div>
+        <h3>Como instalar</h3>
+        <ol class="steps">
+          <li>Baixe o arquivo <b>.zip</b> e extraia.</li>
+          <li>Dê duplo clique em <b>Sysline.exe</b> e escolha <b>Instalar</b>.</li>
+          <li>Abra pelo atalho. Seus diagramas ficam como arquivos <b>.sysline</b>.</li>
+        </ol>
+        <div class="warn">Se o Windows mostrar um aviso azul na primeira vez, clique em <b>Mais informações</b> e depois em <b>Executar assim mesmo</b>. Ele aparece porque o programa é novo.</div>
+      </div>
+      <div>
+        <h3>O que há de novo na 0.1.5-beta</h3>
+        <ul class="news"><li>Nova janela de atualiza&#231;&#227;o, com a lista de novidades e uma barra mostrando o andamento</li><li>Tabela de revis&#227;o: agora d&#225; para aumentar o texto e os elementos</li><li>Tabela de revis&#227;o: bot&#227;o para mostrar todas as revis&#245;es de uma vez</li><li>Salvar ficou mais simples, com o novo formato de arquivo .sysline</li><li>Melhorias gerais e corre&#231;&#245;es</li></ul>
+      </div>
+    </div>
+
+    <div class="contact">
+      <span><b>Davi Moraes</b> · criador do Sysline</span>
+      <a href="https://br.linkedin.com/in/domraes">LinkedIn</a>
+      <a href="mailto:daviol123@hotmail.com">daviol123@hotmail.com</a>
+      <a href="https://wa.me/5522998818364">+55 22 99881-8364</a>
+    </div>
+    <div class="foot">O Sysline está em fase Beta e sua opinião ajuda a melhorar. Para sugestões, problemas ou para falar da versão Oficial, é só chamar. · <a href="https://github.com/domraes/Sysline-releases/releases" style="color:#67E8F9">Todas as versões</a></div>
+  </div>
+</section>
+
+<script>
+/* ===== diagrama de exemplo ===== */
+(function(){
+  var NS="http://www.w3.org/2000/svg", svg=document.getElementById('dg'); if(!svg) return;
+  var COL={rede:'#2563EB',dados:'#0891B2',video:'#DB2777',ene:'#DC2626'};
+  var areas=[{t:'ILHA SURVEY',x:16,y:16,w:336,h:348},{t:'BRIDGE',x:372,y:16,w:372,h:172},{t:'CONTROL VAN',x:372,y:204,w:372,h:160}];
+  var N={ navipac:{n:'PC NAVIPAC',x:36,y:50,w:120,h:46,s:'#2563EB',k:['rede','video','dados']},
+          sw:{n:'SWITCH 24',x:36,y:150,w:120,h:46,s:'#0891B2',k:['rede','dados','ene']},
+          gyro:{n:'GYRO 1',x:200,y:260,w:100,h:46,s:'#7C3AED',k:['dados']},
+          ups:{n:'UPS ILHA',x:36,y:296,w:120,h:46,s:'#DC2626',k:['ene']},
+          apos:{n:'PC APOS',x:396,y:80,w:116,h:46,s:'#2563EB',k:['rede','video']},
+          mon1:{n:'Monitor 1',x:600,y:50,w:116,h:40,d:1,k:['video']},
+          mon2:{n:'Monitor 2',x:600,y:110,w:116,h:40,d:1,k:['video']},
+          dvr:{n:'PC DVR',x:396,y:250,w:116,h:46,s:'#2563EB',k:['rede','video','ene']},
+          monr:{n:'Monitor ROV',x:600,y:253,w:116,h:40,d:1,k:['video']} };
+  var C=[ {k:'rede',a:'sw',b:'apos',p:[[156,164],[262,164],[262,103],[396,103]],l:['NET 1',262,134]},
+          {k:'rede',a:'navipac',b:'sw',p:[[96,96],[96,150]]},
+          {k:'rede',a:'sw',b:'dvr',p:[[156,184],[310,184],[310,273],[396,273]],l:['NET 2',310,230]},
+          {k:'video',a:'navipac',b:'mon1',p:[[156,66],[576,66],[576,70],[600,70]],l:['VID 1',360,66]},
+          {k:'video',a:'apos',b:'mon2',p:[[512,103],[556,103],[556,130],[600,130]]},
+          {k:'video',a:'dvr',b:'monr',p:[[512,273],[600,273]],l:['VID 2',556,273]},
+          {k:'ene',a:'ups',b:'sw',p:[[66,296],[66,196]],l:['ENE 1',66,246]},
+          {k:'ene',a:'ups',b:'dvr',p:[[156,319],[454,319],[454,296]]},
+          {k:'dados',a:'gyro',b:'sw',p:[[200,283],[126,283],[126,196]],l:['DAD 1',126,240]},
+          {k:'dados',a:'gyro',b:'navipac',p:[[226,260],[226,80],[156,80]]} ];
+  function E(t,a,p){var e=document.createElementNS(NS,t);for(var k in a)e.setAttribute(k,a[k]);(p||svg).appendChild(e);return e}
+  areas.forEach(function(a){E('rect',{x:a.x,y:a.y,width:a.w,height:a.h,rx:8,fill:'#E9EAEE'});
+    var t=E('text',{x:a.x+10,y:a.y+22,'font-size':15,'font-weight':700,fill:'#6B7280','font-family':'Segoe UI,system-ui,sans-serif'});t.textContent=a.t});
+  var cabEls=C.map(function(c){
+    var g=E('g',{'class':'cab'});
+    E('path',{d:'M'+c.p.map(function(q){return q.join(' ')}).join(' L'),fill:'none',stroke:COL[c.k],'stroke-width':2,'stroke-linejoin':'round'},g);
+    [c.p[0],c.p[c.p.length-1]].forEach(function(q){E('circle',{cx:q[0],cy:q[1],r:3.6,fill:COL[c.k]},g)});
+    if(c.l){E('rect',{x:c.l[1]-21,y:c.l[2]-8,width:42,height:16,rx:8,fill:'#fff',stroke:COL[c.k],'stroke-width':1.2},g);
+      var t=E('text',{x:c.l[1],y:c.l[2]+4,'text-anchor':'middle','font-size':10,'font-weight':700,fill:COL[c.k],'font-family':'ui-monospace,Consolas,monospace'},g);t.textContent=c.l[0]}
+    return g});
+  var nodeEls={};
+  Object.keys(N).forEach(function(id){var n=N[id];
+    var g=E('g',{'class':'node'});
+    E('rect',{x:n.x,y:n.y,width:n.w,height:n.h,rx:3,fill:n.d?'#111827':'#fff',stroke:n.d?'#111827':n.s,'stroke-width':1.6},g);
+    var t=E('text',{x:n.x+n.w/2,y:n.y+n.h/2+5,'text-anchor':'middle','font-size':n.d?12:13.5,'font-weight':700,fill:n.d?'#fff':'#111827','font-family':'Segoe UI,system-ui,sans-serif'},g);t.textContent=n.n;
+    g.addEventListener('click',function(ev){ev.stopPropagation();focus=(focus===id?null:id);upd()});
+    nodeEls[id]=g});
+  var view='geral',focus=null,names={geral:'Geral',video:'Vídeo',rede:'Rede',dados:'Dados',ene:'Elétrico'};
+  function upd(){
+    var vis=C.map(function(c){return (view==='geral'||c.k===view)&&(!focus||c.a===focus||c.b===focus)});
+    var near={};if(focus){near[focus]=1;C.forEach(function(c,i){if(vis[i]){near[c.a]=1;near[c.b]=1}})}
+    var nn=0,cc=0;
+    Object.keys(N).forEach(function(id){var ok=(view==='geral'||N[id].k.indexOf(view)>-1)&&(!focus||near[id]);
+      nodeEls[id].classList.toggle('dim',!ok);if(ok)nn++});
+    cabEls.forEach(function(g,i){g.classList.toggle('dim',!vis[i]);if(vis[i])cc++});
+    document.getElementById('st1').textContent=nn+' equipamentos · '+cc+' cabos';
+    document.getElementById('st2').textContent='Vista: '+names[view]+(focus?' · Foco em '+N[focus].n:'');
+  }
+  svg.addEventListener('click',function(){if(focus){focus=null;upd()}});
+  document.getElementById('vbar').addEventListener('click',function(e){var b=e.target.closest('.vp');if(!b)return;
+    view=b.dataset.v;focus=null;[].forEach.call(this.querySelectorAll('.vp'),function(x){x.classList.toggle('on',x===b)});upd()});
+  upd();
+})();
+
+/* ===== tamanho da tabela de revisão ===== */
+(function(){var r=document.getElementById('rs'),t=document.getElementById('rv');if(!r)return;
+  r.addEventListener('input',function(){t.style.setProperty('--s',r.value/100)})})();
+
+/* ===== abas dos ajustes ===== */
+(function(){var tabs=document.getElementById('ptabs');if(!tabs)return;
+  var caps=['Fonte, tamanho do nome, do código e do ícone. A pré-visualização muda na hora.',
+            'Como as portas aparecem ao inserir um equipamento novo, e de que lado.',
+            'A dica do cabo, o foco com Ctrl + clique e o que cada dica mostra.',
+            'A cor de cada tipo de cabo, e a opção de evitar cruzamentos entre cabos.'];
+  var imgs=document.querySelectorAll('.pimg');
+  tabs.addEventListener('click',function(e){var b=e.target.closest('.vp');if(!b)return;var i=+b.dataset.i;
+    [].forEach.call(tabs.children,function(x){x.classList.toggle('on',x===b)});
+    [].forEach.call(imgs,function(m,j){m.classList.toggle('on',j===i)});
+    document.getElementById('pcap').textContent=caps[i]})})();
+</script>
 </body>
 </html>
