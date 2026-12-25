@@ -5,11 +5,11 @@
   </picture>
 </p>
 
-<h3 align="center">Diagramas de sistemas offshore: equipamentos, portas e cabos de survey e ROV.</h3>
+<h3 align="center">Diagramas de equipamentos, portas e cabos: redes, áudio e vídeo, CFTV, data centers e sistemas de bordo.</h3>
 
 <p align="center">
   <a href="https://github.com/domraes/Sysline-releases/releases/latest"><b>⬇️ BAIXAR A ÚLTIMA VERSÃO</b></a><br>
-  Versão <b>0.1.5-beta</b> · atualizada em 25/12/2026 · Windows 10 ou 11 (64 bits)
+  Versão <b>0.1.6-beta</b> · atualizada em 25/12/2026 · Windows 10 ou 11 (64 bits)
 </p>
 
 ---
