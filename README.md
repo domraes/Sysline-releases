@@ -9,7 +9,7 @@
 
 <p align="center">
   <a href="https://github.com/domraes/Sysline-releases/releases/latest"><b>⬇️ BAIXAR A ÚLTIMA VERSÃO</b></a><br>
-  Versão <b>0.1.8-beta</b> · atualizada em 25/12/2026 · Windows 10 ou 11 (64 bits)
+  Versão <b>0.1.9</b> · atualizada em 25/12/2026 · Windows 10 ou 11 (64 bits)
 </p>
 
 ---
@@ -26,13 +26,13 @@ Um programa para **desenhar e documentar a ligação entre os equipamentos** de 
 
 ## Como instalar (3 passos)
 
-1. Clique em **BAIXAR A ÚLTIMA VERSÃO** acima e, na lista **Assets**, baixe o arquivo `Sysline-Setup-0.1.8-beta.exe`.
+1. Clique em **BAIXAR A ÚLTIMA VERSÃO** acima e, na lista **Assets**, baixe o arquivo `Sysline-Setup-0.1.9.exe`.
 2. Dê duplo clique nele e siga o assistente.
 3. Pronto: o Sysline fica instalado, com atalho na Área de Trabalho e no menu Iniciar.
 
 > Não precisa instalar mais nada (nem .NET) e não precisa ser administrador.
 
-Se preferir **não instalar**, baixe o `Sysline-0.1.8-beta-Windows.zip` (versão portátil), extraia e abra o `Sysline.exe`.
+Se preferir **não instalar**, baixe o `Sysline-0.1.9-Windows.zip` (versão portátil), extraia e abra o `Sysline.exe`.
 
 ### Aviso azul do Windows ("O Windows protegeu seu computador")
 É normal em programas novos, que ainda não têm assinatura digital. Clique em **Mais informações** e depois em **Executar assim mesmo**.
@@ -52,9 +52,9 @@ Para checar na hora: menu **Ajuda → Verificar atualizações…**
 
 Abra **Configurações → Aplicativos** e remova o **Sysline**, ou use o atalho **Desinstalar Sysline** no menu Iniciar.
 
-## Sobre a versão Beta
+## Sobre esta versão
 
-O Sysline está em **fase de testes (Beta)**: pode ter falhas, e esta versão tem prazo de validade. Quando vencer, uma mensagem avisa como receber a versão nova.
+Esta versão tem prazo de validade. Quando vencer, uma mensagem avisa como receber a versão nova.
 Achou algum problema ou tem uma ideia? Fale com o autor.
 
 ## Contato
