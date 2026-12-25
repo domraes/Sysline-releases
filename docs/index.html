@@ -12,7 +12,7 @@
 <style>
 :root{
   --bg:#F6F7F9; --card:#fff; --line:#E5E7EB; --ink:#111827; --mut:#6B7280; --soft:#F3F4F6;
-  --rede:#2563EB; --dados:#0891B2; --video:#DB2777; --ene:#DC2626; --serial:#7C3AED; --fibra:#F59E0B; --sub:#0E7490;
+  --rede:#2563EB; --dados:#0891B2; --video:#DB2777; --ene:#6B7280; --serial:#7C3AED; --fibra:#F59E0B; --sub:#0E7490;
   --amber-bg:#FEF3C7; --amber-fg:#92400E; --amber:#F59E0B;
   --r:14px;
 }
@@ -74,6 +74,12 @@ a{color:inherit}
 .shotwrap{position:relative;max-width:1060px;margin:64px auto 40px}
 .tag{position:absolute;background:var(--ink);color:#fff;font-size:12px;font-weight:600;padding:5px 10px;border-radius:7px;white-space:nowrap;transform:translateX(-50%);z-index:2}
 .tag::after{content:"";position:absolute;left:50%;margin-left:-5px;border:5px solid transparent}
+.shotwrap2{position:relative;margin-top:28px}
+.tag.pin{bottom:auto;background:var(--video)}
+.tag.pin::after{bottom:100%;border-bottom-color:var(--video)}
+.tag.pin.dw::after{top:100%;bottom:auto;border-bottom-color:transparent;border-top-color:var(--video)}
+.tag.pin.side{transform:translateY(-50%)}
+.tag.pin.side::after{left:-10px;top:50%;bottom:auto;margin:-5px 0 0;border-bottom-color:transparent;border-right-color:var(--video)}
 .tag.up{top:-38px}.tag.up::after{top:100%;border-top-color:var(--ink)}
 .tag.dn{bottom:-38px}.tag.dn::after{bottom:100%;border-bottom-color:var(--ink)}
 @media(max-width:760px){.tag{display:none}.shotwrap{margin:36px auto 10px}}
@@ -93,7 +99,13 @@ a{color:inherit}
 .node,.cab{transition:opacity .25s}
 .node{cursor:pointer}
 .dim{opacity:.1}
+.pillsimg{margin-top:22px;border:1px solid var(--line);border-radius:10px;background:#fff;width:auto;max-width:100%}
 .hint{font-size:13px;color:var(--mut);margin:10px 2px 0}
+
+/* ---------- portas ---------- */
+.legend{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 6px}
+.equip{border-radius:var(--r);overflow:hidden;box-shadow:0 0 0 1px rgba(17,24,39,.08),0 24px 44px -24px rgba(17,24,39,.4)}
+.equip img{width:100%}
 
 /* ---------- avisos sobre os prints ---------- */
 .shot2{position:relative}
@@ -119,6 +131,15 @@ a{color:inherit}
 .out{display:grid;gap:12px;margin-top:20px}
 .out div{background:#fff;border:1px solid var(--line);border-left:4px solid var(--c);border-radius:10px;padding:12px 16px}
 .out b{display:block}.out span{color:#4B5563;font-size:15px}
+
+/* ---------- html exportado ---------- */
+.h3{font-size:26px;margin:0 0 8px;letter-spacing:-.01em}
+.browser{background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden;box-shadow:0 22px 44px -26px rgba(17,24,39,.4);margin-top:6px}
+.bhead{display:flex;align-items:center;gap:6px;padding:9px 12px;background:#F3F4F6;border-bottom:1px solid var(--line)}
+.bhead i{width:10px;height:10px;border-radius:50%;background:#D1D5DB;display:block}
+.bhead .url{margin-left:10px;background:#fff;border:1px solid var(--line);border-radius:6px;padding:2px 12px;font-size:12px;color:var(--mut)}
+.browser img{width:100%}
+.bnote{padding:26px 20px;color:var(--mut);font-size:14px;background:#F6F7F9 radial-gradient(#D1D5DB 1px,transparent 1.2px) 0 0/18px 18px;text-align:center;border-top:1px solid var(--line)}
 
 /* ---------- e mais ---------- */
 .more{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin-top:26px}
@@ -154,7 +175,7 @@ a{color:inherit}
   <div class="wrap">
     <img class="logo" src="img/logo_light.png" alt="Sysline"><span class="beta">BETA</span>
     <nav class="nav">
-      <a href="#vistas">Vistas</a><a href="#areas">Áreas</a><a href="#cabos">Cabos</a><a href="#revisoes">Revisões</a><a href="#ajustes">Ajustes</a><a href="#entrega">Entrega</a>
+      <a href="#vistas">Vistas</a><a href="#portas">Portas</a><a href="#foco">Foco</a><a href="#areas">Áreas</a><a href="#cabos">Cabos</a><a href="#revisoes">Revisões</a><a href="#ajustes">Ajustes</a><a href="#entrega">Entrega</a>
     </nav>
     <a class="btn dark sm" href="#baixar">Baixar</a>
   </div>
@@ -201,6 +222,8 @@ a{color:inherit}
         <li style="--c:#2563EB"><b>Clique num equipamento</b> e tudo o que está ligado nele acende. No programa é Ctrl + clique.</li>
         <li style="--c:#0891B2">Cada tipo de cabo tem a sua cor e o seu código: NET, VID, DAD, ENE…</li>
       </ul>
+      <img class="pillsimg" src="img/pills.png" width="341" height="62" alt="As abas de vista do programa: Geral, Vídeo, Rede, Dados e Elétrico">
+      <p class="hint" style="margin-top:6px">As abas, como aparecem no programa.</p>
     </div>
     <div>
       <div class="demo">
@@ -217,6 +240,49 @@ a{color:inherit}
   </div>
 </section>
 
+<!-- ============ PORTAS ============ -->
+<section class="sec" id="portas">
+  <div class="wrap cols rev">
+    <div class="txt">
+      <span class="lbl" style="--c:#7C3AED">SER 0</span>
+      <h2>Cada porta com a cor do seu cabo.</h2>
+      <p class="lead">Dá para bater o olho no equipamento e saber o que é cada entrada. As portas já vêm com nome e cor, e você posiciona do lado que preferir.</p>
+      <div class="legend">
+        <span class="lbl" style="--c:#DB2777">VÍDEO · HDMI, DP</span>
+        <span class="lbl" style="--c:#2563EB">REDE · ETH</span>
+        <span class="lbl" style="--c:#0891B2">DADOS · USB</span>
+        <span class="lbl" style="--c:#7C3AED">SERIAL · COM</span>
+        <span class="lbl" style="--c:#6B7280">ENERGIA · PWR</span>
+      </div>
+      <ul class="ticks">
+        <li style="--c:#7C3AED">Portas em qualquer lado, na borda, em faixa ou dentro do equipamento.</li>
+        <li style="--c:#2563EB">Nome automático (ETH 1, ETH 2…), ou só números, como você preferir.</li>
+        <li style="--c:#DB2777">Marca, modelo e número de série ficam no cadastro do equipamento.</li>
+      </ul>
+    </div>
+    <div class="equip"><img src="img/equip.jpg" width="962" height="574" loading="lazy" alt="Um computador no Sysline, com portas HDMI, DP, COM, USB, ETH e PWR, cada uma na cor do seu tipo de cabo"></div>
+  </div>
+</section>
+
+<!-- ============ FOCO ============ -->
+<section class="sec" id="foco">
+  <div class="wrap">
+    <span class="lbl" style="--c:#DB2777">VID 3</span>
+    <h2>Foco: só o caminho que importa.</h2>
+    <p class="lead">Clique num equipamento e o resto do diagrama esmaece. Aparece só o que está ligado nele, de ponta a ponta. É assim que se acha, no meio de 80 equipamentos, de onde vem o sinal daquele monitor.</p>
+    <div class="shotwrap2">
+      <span class="tag pin side" style="left:80%;top:52%">Equipamento em foco</span>
+      <span class="tag pin dw" style="left:46%;top:38%">O que está ligado nele</span>
+      <div class="win"><img src="img/foco.jpg" width="1424" height="835" loading="lazy" alt="Monitor ROV em foco: o patch panel, o conversor e o monitor ficam em destaque e o resto do diagrama esmaece"></div>
+    </div>
+    <div class="more">
+      <div><b>Ctrl + clique</b><span>Destaca o item e tudo o que está ligado a ele.</span></div>
+      <div><b>Você escolhe como funciona</b><span>Só enquanto segura, ou até o próximo clique, ou desligado.</span></div>
+      <div><b>Passa por patch panel</b><span>O caminho continua aceso até o equipamento do outro lado.</span></div>
+    </div>
+  </div>
+</section>
+
 <!-- ============ ÁREAS ============ -->
 <section class="sec" id="areas">
   <div class="wrap">
@@ -226,7 +292,7 @@ a{color:inherit}
     <div class="win" style="margin-top:28px"><img src="img/shot-zoom.jpg" width="1242" height="928" loading="lazy" alt="Diagrama ampliado com as áreas Ilha Survey, Bridge, Control Van e Sala do Fiscal"></div>
     <div class="more">
       <div><b>Áreas ligadas ou desligadas</b><span>Um botão na barra. Desligue para ver só os equipamentos e os cabos.</span></div>
-      <div><b>Foco</b><span>Destaca o que está ligado ao item clicado e esmaece o resto. Útil em diagrama grande.</span></div>
+      <div><b>O nome desvia dos cabos</b><span>Se um cabo ou equipamento passar por cima do nome da área, ele desliza para o lado.</span></div>
       <div><b>Zoom que acompanha</b><span>Afastado, o texto cresce para continuar legível. Perto, mostra as portas e os rótulos.</span></div>
     </div>
   </div>
@@ -313,10 +379,25 @@ a{color:inherit}
       <p class="lead">Quem recebe não precisa ter o programa.</p>
       <div class="out">
         <div style="--c:#DB2777"><b>PDF</b><span>O diagrama, a lista de equipamentos com marca, modelo e série, e a tabela de revisões.</span></div>
-        <div style="--c:#0891B2"><b>HTML</b><span>Abre no navegador, com zoom e arrasto, de qualquer computador.</span></div>
+        <div style="--c:#0891B2"><b>HTML</b><span>Abre no navegador de qualquer computador, com busca, filtros e detalhes de cada item.</span></div>
       </div>
     </div>
     <div class="paper"><img src="img/shot-export.jpg" width="821" height="932" loading="lazy" alt="Diagrama exportado, sem a interface do programa"></div>
+  </div>
+
+  <div class="wrap" style="margin-top:56px">
+    <h3 class="h3">O HTML que o Sysline cria</h3>
+    <p class="lead" style="max-width:640px">Uma página única que você manda por e-mail ou WhatsApp. Quem abre navega pelo diagrama como se estivesse no programa, só que sem poder mexer.</p>
+    <div class="browser">
+      <div class="bhead"><i></i><i></i><i></i><span class="url">diagrama.html</span></div>
+      <img src="img/html-completo.jpg" width="1600" height="774" loading="lazy" alt="HTML exportado pelo Sysline: diagrama com busca, filtros por tipo de cabo e painel com a lista de portas do equipamento selecionado">
+    </div>
+    <div class="more">
+      <div><b>Busca</b><span>Digite o nome do equipamento, da porta ou do cabo e vá direto nele.</span></div>
+      <div><b>Filtro por tipo de cabo</b><span>Vídeo, rede, subsea, serial, energia: ligue só o que quer ver.</span></div>
+      <div><b>Lista de portas ao clicar</b><span>Cada porta com o tipo e o que está ligado nela, ou "livre" se não tem nada.</span></div>
+      <div><b>Revisão dentro do desenho</b><span>A tabela de revisão aparece no canto, e o rodapé leva o seu nome.</span></div>
+    </div>
   </div>
 </section>
 
@@ -373,12 +454,12 @@ a{color:inherit}
 /* ===== diagrama de exemplo ===== */
 (function(){
   var NS="http://www.w3.org/2000/svg", svg=document.getElementById('dg'); if(!svg) return;
-  var COL={rede:'#2563EB',dados:'#0891B2',video:'#DB2777',ene:'#DC2626'};
+  var COL={rede:'#2563EB',dados:'#0891B2',video:'#DB2777',ene:'#6B7280'};
   var areas=[{t:'ILHA SURVEY',x:16,y:16,w:336,h:348},{t:'BRIDGE',x:372,y:16,w:372,h:172},{t:'CONTROL VAN',x:372,y:204,w:372,h:160}];
   var N={ navipac:{n:'PC NAVIPAC',x:36,y:50,w:120,h:46,s:'#2563EB',k:['rede','video','dados']},
           sw:{n:'SWITCH 24',x:36,y:150,w:120,h:46,s:'#0891B2',k:['rede','dados','ene']},
           gyro:{n:'GYRO 1',x:200,y:260,w:100,h:46,s:'#7C3AED',k:['dados']},
-          ups:{n:'UPS ILHA',x:36,y:296,w:120,h:46,s:'#DC2626',k:['ene']},
+          ups:{n:'UPS ILHA',x:36,y:296,w:120,h:46,s:'#6B7280',k:['ene']},
           apos:{n:'PC APOS',x:396,y:80,w:116,h:46,s:'#2563EB',k:['rede','video']},
           mon1:{n:'Monitor 1',x:600,y:50,w:116,h:40,d:1,k:['video']},
           mon2:{n:'Monitor 2',x:600,y:110,w:116,h:40,d:1,k:['video']},
