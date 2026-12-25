@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sysline · Diagramas de sistemas offshore</title>
+<meta name="description" content="Sysline: programa para Windows que monta diagramas de sistemas offshore, com equipamentos, portas e cabos.">
+<style>
+  :root{--bg:#fff;--fg:#111827;--mut:#6B7280;--card:#F3F4F6;--line:#E5E7EB;--acc:#0891B2;--btn:#111827;--btnfg:#fff}
+  @media (prefers-color-scheme:dark){:root{--bg:#0B1220;--fg:#F3F4F6;--mut:#9CA3AF;--card:#111A2E;--line:#1F2A44;--acc:#22D3EE;--btn:#22D3EE;--btnfg:#0B1220}}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:"Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;background:var(--bg);color:var(--fg);line-height:1.6}
+  .wrap{max-width:920px;margin:0 auto;padding:0 22px}
+  header{padding:28px 0 0}
+  .logo-l{display:block;height:54px}.logo-d{display:none;height:54px}
+  @media (prefers-color-scheme:dark){.logo-l{display:none}.logo-d{display:block}}
+  .hero{padding:56px 0 40px}
+  .tag{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.06em;color:var(--acc);border:1px solid var(--acc);border-radius:999px;padding:2px 10px;margin-bottom:14px}
+  h1{font-size:clamp(30px,5vw,46px);line-height:1.15;margin:0 0 14px}
+  .lead{font-size:19px;color:var(--mut);max-width:640px;margin:0 0 26px}
+  .btn{display:inline-block;background:var(--btn);color:var(--btnfg);padding:13px 26px;border-radius:10px;font-weight:700;text-decoration:none}
+  .btn:hover{opacity:.9}
+  .sub{font-size:13px;color:var(--mut);margin-top:10px}
+  h2{font-size:24px;margin:44px 0 16px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px}
+  .card h3{margin:0 0 6px;font-size:17px}.card p{margin:0;color:var(--mut);font-size:15px}
+  ol{padding-left:22px}li{margin:6px 0}
+  .note{background:var(--card);border-left:4px solid var(--acc);padding:12px 16px;border-radius:8px;color:var(--mut);font-size:15px}
+  footer{margin:56px 0 30px;padding-top:20px;border-top:1px solid var(--line);color:var(--mut);font-size:14px}
+  a{color:var(--acc)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <img class="logo-l" alt="Sysline" src="https://raw.githubusercontent.com/domraes/Sysline-releases/main/assets/logo_light.png">
+    <img class="logo-d" alt="Sysline" src="https://raw.githubusercontent.com/domraes/Sysline-releases/main/assets/logo_dark.png">
+  </header>
+
+  <section class="hero">
+    <span class="tag">BETA</span>
+    <h1>Diagramas de sistemas offshore, do jeito que a equipe usa.</h1>
+    <p class="lead">Monte equipamentos, portas e cabos num só lugar, veja cada sistema separado (vídeo, rede, dados e elétrico) e leve o diagrama pronto em PDF ou HTML.</p>
+    <a class="btn" href="https://github.com/domraes/Sysline-releases/releases/latest">Baixar para Windows</a>
+    <div class="sub">Gratuito durante a Beta · Windows 10 ou 11 (64 bits) · não precisa instalar o .NET</div>
+  </section>
+
+  <h2>O que ele faz</h2>
+  <div class="grid">
+    <div class="card"><h3>Equipamentos e portas</h3><p>Biblioteca de equipamentos com marca, modelo e número de série, e portas que você posiciona e nomeia.</p></div>
+    <div class="card"><h3>Cabos por sistema</h3><p>Ligue as portas com cabos de vídeo, rede, dados e elétrico, e filtre por vista para enxergar um sistema de cada vez.</p></div>
+    <div class="card"><h3>Áreas e revisões</h3><p>Agrupe por local (ponte, sala de controle…) e acompanhe as versões do diagrama com a tabela de revisão.</p></div>
+    <div class="card"><h3>Modo edição e visualização</h3><p>Edite com calma e depois apresente em modo de visualização, sem mexer sem querer.</p></div>
+    <div class="card"><h3>PDF e HTML</h3><p>Exporte o diagrama e a lista de equipamentos para compartilhar com quem não tem o programa.</p></div>
+    <div class="card"><h3>Atualiza sozinho</h3><p>Ao abrir, o Sysline avisa quando há versão nova e atualiza com um clique.</p></div>
+  </div>
+
+  <h2>Como instalar</h2>
+  <ol>
+    <li>Baixe o arquivo <strong>.zip</strong> na página de downloads e extraia.</li>
+    <li>Dê duplo clique em <strong>Sysline.exe</strong> e escolha <strong>Instalar</strong>.</li>
+    <li>Pronto: abra pelo atalho. Seus diagramas são salvos como arquivos <strong>.sysline</strong>.</li>
+  </ol>
+  <p class="note">Se o Windows mostrar um aviso azul na primeira vez, clique em <strong>Mais informações</strong> e depois em <strong>Executar assim mesmo</strong>. Ele aparece porque o programa é novo e ainda não tem certificado pago de editor.</p>
+
+  <h2>Versão Beta</h2>
+  <p>O Sysline está em fase Beta, e sua opinião ajuda a melhorá-lo. Para sugestões, problemas ou para falar da versão Oficial, fale comigo:</p>
+  <p><strong>Davi Moraes</strong><br>
+    <a href="https://br.linkedin.com/in/domraes">LinkedIn</a> ·
+    <a href="mailto:daviol123@hotmail.com">daviol123@hotmail.com</a> ·
+    <a href="https://wa.me/5522998818364">+55 22 99881-8364</a></p>
+
+  <footer>© Davi Moraes · Sysline (Beta) · <a href="https://github.com/domraes/Sysline-releases/releases">Todas as versões</a></footer>
+</div>
+</body>
+</html>
