@@ -1,16 +1,16 @@
 {
-  "latest": "0.1.8-beta",
+  "latest": "0.1.9",
   "minimum": "0.1.0-beta",
-  "url": "https://github.com/domraes/Sysline-releases/releases/download/v0.1.8-beta/Sysline-0.1.8-beta-Windows.zip",
-  "sha256": "423F9C4020C02E8676C3DCB9B54CF5A5A1BB296CCC54C78AF7C7564884633A89",
-  "notes": "• Novo instalador (Setup), com instalação mais rápida e desinstalação completa\n• O programa abre mais rápido\n• Melhorias gerais e correções",
+  "url": "https://github.com/domraes/Sysline-releases/releases/download/v0.1.9/Sysline-0.1.9-Windows.zip",
+  "sha256": "3E6B44DEB4CC450AC3D273968A9DBAD71CFCF90AE652275F017EB0EEE9BE05D2",
+  "notes": "• Ao abrir um diagrama, ele já aparece centralizado e ajustado à tela\n• Novo instalador (Setup) mais simples e mais rápido para abrir\n• Mais segurança ao abrir arquivos de outras pessoas e nas exportações\n• Mais estabilidade: o programa avisa e registra erros, e salvar ficou mais seguro\n• Visual mais limpo, sem o selo Beta\n• Melhorias gerais e correções",
   "validUntil": "2028-02-01",
   "message": "",
   "feeds": [],
   "dropDefault": false,
-  "setupUrl": "https://github.com/domraes/Sysline-releases/releases/download/v0.1.8-beta/Sysline-Setup-0.1.8-beta.exe",
-  "setupSha256": "E7D9CF010791266F29A2C35FB057BA8461A6B05DA63AD56FCBB875946EA3D7E2",
-  "sig": "MEUCIQDNXOJBcgvVWhrf43qDYleYw3DQLjEFPjOV6gR/iYTQDQIgN2lsE1qhubt7ObNa1ezD8oKlHf7qxJXlRipOSbBH3mA=",
-  "sig2": "MEYCIQDLG1RbsdOHZnY1P5H4CGritXzTHsAHAmn4Kfr/Owy0XQIhAOftzpTxoMzyeimj3LYZhSK8Sqv0uabTeheAXUHI4c8N",
-  "validSig": "MEYCIQDaTbJ6qi7LM06f5wxZqwxkSFwNqEnjSNo/eplpQw7pswIhAJ1vLMtQNMEzJpfh0OnR9F7CtOX+dApgBBWPefNUImj1"
+  "setupUrl": "https://github.com/domraes/Sysline-releases/releases/download/v0.1.9/Sysline-Setup-0.1.9.exe",
+  "setupSha256": "750E56DD882C9D1580C0695E9E3A4297107B8193477025C0F20F4D52D4C23334",
+  "sig": "MEYCIQDVcBJ5XCA60jByCXf1ppMWn5adW+uHz4utNSukX463RAIhAPfJIzlGoSf2SBCNDmuLIzUgS4sbdH0SCWXHwdbWy4m+",
+  "sig2": "MEUCIQD0ff31otbG5ADVm8wM5MQBlYn08w56btIx8HYeQJ0qAgIgYTe2rbzi+XUE7Q2Cq+KUhH/MiLeTJysgi4N+xK5DjkU=",
+  "validSig": "MEYCIQDTJAbrw/ANgzJGC0gMgp7URMnJdIKXOHHZUHNRvl+npgIhAODP840ZxJLTwYI1uHRBwX4n9BYHURAMC/HkXLMQYNuC"
 }
