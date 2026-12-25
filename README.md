@@ -9,7 +9,7 @@
 
 <p align="center">
   <a href="https://github.com/domraes/Sysline-releases/releases/latest"><b>⬇️ BAIXAR A ÚLTIMA VERSÃO</b></a><br>
-  Versão <b>0.1.4-beta</b> · atualizada em 25/12/2026 · Windows 10 ou 11 (64 bits)
+  Versão <b>0.1.5-beta</b> · atualizada em 25/12/2026 · Windows 10 ou 11 (64 bits)
 </p>
 
 ---
