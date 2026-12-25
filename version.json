@@ -1,0 +1,11 @@
+{
+  "latest": "0.1.0-beta",
+  "minimum": "0.1.0-beta",
+  "url": "https://github.com/domraes/Sysline-releases/releases/download/v0.1.0-beta/Sysline-0.1.0-beta-Windows.zip",
+  "sha256": "E92D7C5DED1A0D499E51249771871AB1DE4942E62C65B3793D4D494581FF13EF",
+  "notes": "Primeira versão com atualização automática.",
+  "validUntil": "2028-01-01",
+  "message": "",
+  "feeds": [],
+  "dropDefault": false
+}
