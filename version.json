@@ -1,13 +1,16 @@
 {
-  "latest": "0.1.7-beta",
+  "latest": "0.1.8-beta",
   "minimum": "0.1.0-beta",
-  "url": "https://github.com/domraes/Sysline-releases/releases/download/v0.1.7-beta/Sysline-0.1.7-beta-Windows.zip",
-  "sha256": "A3BBB52D60010D7638F771984130711E21351885BB1BA50B43F7E9AF33DF0A9A",
-  "notes": "• O programa abre mais rápido\n• Desinstalar agora remove também os atalhos do Menu Iniciar e da Área de Trabalho\n• Melhorias gerais e correções",
+  "url": "https://github.com/domraes/Sysline-releases/releases/download/v0.1.8-beta/Sysline-0.1.8-beta-Windows.zip",
+  "sha256": "423F9C4020C02E8676C3DCB9B54CF5A5A1BB296CCC54C78AF7C7564884633A89",
+  "notes": "• Novo instalador (Setup), com instalação mais rápida e desinstalação completa\n• O programa abre mais rápido\n• Melhorias gerais e correções",
   "validUntil": "2028-02-01",
   "message": "",
   "feeds": [],
   "dropDefault": false,
-  "sig": "MEQCID7BT1Uqu2Qnf2O3dE84VqjNbNHY65GNvw275UNkX673AiB3REK6Ylny+PeafyIucAQ4/Laclrgg2mLn6eCXLyzTkw==",
-  "validSig": "MEYCIQCO2vIOOfMFfIBmkuoF5DCTE9eo9P7aSH3ywYcR1FmIJgIhALH4g3lbhSfL1v7ktsRNTI/OhHi2/sHjeUVf7gYHxSjY"
+  "setupUrl": "https://github.com/domraes/Sysline-releases/releases/download/v0.1.8-beta/Sysline-Setup-0.1.8-beta.exe",
+  "setupSha256": "E7D9CF010791266F29A2C35FB057BA8461A6B05DA63AD56FCBB875946EA3D7E2",
+  "sig": "MEUCIQDNXOJBcgvVWhrf43qDYleYw3DQLjEFPjOV6gR/iYTQDQIgN2lsE1qhubt7ObNa1ezD8oKlHf7qxJXlRipOSbBH3mA=",
+  "sig2": "MEYCIQDLG1RbsdOHZnY1P5H4CGritXzTHsAHAmn4Kfr/Owy0XQIhAOftzpTxoMzyeimj3LYZhSK8Sqv0uabTeheAXUHI4c8N",
+  "validSig": "MEYCIQDaTbJ6qi7LM06f5wxZqwxkSFwNqEnjSNo/eplpQw7pswIhAJ1vLMtQNMEzJpfh0OnR9F7CtOX+dApgBBWPefNUImj1"
 }
