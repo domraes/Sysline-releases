@@ -9,7 +9,7 @@
 
 <p align="center">
   <a href="https://github.com/domraes/Sysline-releases/releases/latest"><b>⬇️ BAIXAR A ÚLTIMA VERSÃO</b></a><br>
-  Versão <b>0.1.0-beta</b> · atualizada em 25/12/2026 · Windows 10 ou 11 (64 bits)
+  Versão <b>0.1.3-beta</b> · atualizada em 25/12/2026 · Windows 10 ou 11 (64 bits)
 </p>
 
 ---
@@ -28,11 +28,11 @@ Um programa para **desenhar e documentar a ligação entre os equipamentos** de 
 
 1. Clique em **BAIXAR A ÚLTIMA VERSÃO** acima e, na lista **Assets**, baixe o arquivo `Sysline-...-Windows.zip`.
 2. **Extraia** o zip (botão direito → *Extrair tudo*).
-3. Dê duplo clique em **`Setup.bat`**. Pronto: o Sysline fica instalado, com atalho na Área de Trabalho e no menu Iniciar.
+3. Dê duplo clique em **`Sysline.exe`** e clique em **Instalar**. Pronto: o Sysline fica instalado, com atalho na Área de Trabalho e no menu Iniciar.
 
 > Não precisa instalar mais nada (nem .NET) e não precisa ser administrador.
 
-Se preferir **não instalar**, é só dar duplo clique em `Sysline.exe`: ele abre de qualquer pasta.
+Se preferir **não instalar**, na mesma janela clique em **Só abrir, sem instalar**: o programa abre de qualquer pasta.
 
 ### Aviso azul do Windows ("O Windows protegeu seu computador")
 É normal em programas novos, que ainda não têm assinatura digital. Clique em **Mais informações** e depois em **Executar assim mesmo**.
@@ -45,7 +45,7 @@ Para checar na hora: menu **Ajuda → Verificar atualizações…**
 ## Seus arquivos
 
 - Os diagramas são salvos como **`.sysline`** (os antigos `.svd` também abrem).
-- Depois do `Setup.bat`, dar **duplo clique** em um `.sysline` abre direto no Sysline.
+- Depois de instalar, dar **duplo clique** em um `.sysline` abre direto no Sysline.
 - Atualizar ou desinstalar **não apaga** seus diagramas.
 
 ## Como desinstalar
