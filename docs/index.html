@@ -18,6 +18,7 @@
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;scroll-padding-top:78px}
+html,body{overflow-x:clip}
 body{margin:0;font-family:"Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;color:var(--ink);line-height:1.55;
   background:var(--bg) radial-gradient(#CBD0D8 1px,transparent 1.2px) 0 0/22px 22px;-webkit-font-smoothing:antialiased}
 img{max-width:100%;height:auto;display:block}
@@ -47,7 +48,8 @@ a{color:inherit}
 .cols{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:44px;align-items:center}
 .cols.rev{grid-template-columns:minmax(0,7fr) minmax(0,5fr)}
 .cols.rev .txt{order:2}
-@media(max-width:900px){.cols,.cols.rev{grid-template-columns:1fr;gap:26px}.cols.rev .txt{order:0}}
+.cols>*{min-width:0}
+@media(max-width:900px){.cols,.cols.rev{grid-template-columns:minmax(0,1fr);gap:26px}.cols.rev .txt{order:0}.sec{padding-top:64px}}
 .ticks{list-style:none;padding:0;margin:18px 0 0;display:grid;gap:10px}
 .ticks li{position:relative;padding-left:26px;color:#374151}
 .ticks li::before{content:"";position:absolute;left:0;top:.5em;width:14px;height:2px;background:var(--c,var(--dados))}
@@ -56,7 +58,17 @@ a{color:inherit}
 
 /* ---------- janela (print do programa) ---------- */
 .win{border-radius:12px;overflow:hidden;background:#fff;box-shadow:0 0 0 1px rgba(17,24,39,.1),0 28px 50px -22px rgba(17,24,39,.38)}
-.win img{width:100%;height:auto}
+.win img{width:100%;height:auto;cursor:zoom-in}
+.zi{position:relative}
+.zi::after{content:"🔍 ampliar";position:absolute;right:8px;bottom:8px;background:rgba(17,24,39,.78);color:#fff;font-size:12px;padding:4px 10px;border-radius:999px;pointer-events:none}
+@media(max-width:700px){.win.pan{overflow-x:auto}.win.pan img{width:auto;min-width:680px;max-width:none}.win.pan.zi::after{content:"↔ arraste · toque para ampliar"}}
+.panh{display:none}@media(max-width:700px){.panh{display:block}}
+#lb{position:fixed;inset:0;z-index:100;background:rgba(17,24,39,.94);display:none}
+#lb.on{display:block}
+#lb .lbin{position:absolute;inset:0;overflow:auto;display:flex;touch-action:pan-x pan-y pinch-zoom;-webkit-overflow-scrolling:touch}
+#lb img{max-width:none;height:auto;margin:auto;display:block;background:#fff}
+#lb .lbx{position:fixed;top:12px;right:12px;z-index:2;width:44px;height:44px;border-radius:50%;border:0;background:#fff;color:#111827;font-size:22px;font-weight:700;cursor:pointer}
+#lb .lbh{position:fixed;left:0;right:0;bottom:12px;text-align:center;color:#D1D5DB;font-size:13px;pointer-events:none}
 
 /* ---------- topo / hero ---------- */
 .hero{position:relative;padding:62px 0 70px;overflow:hidden}
@@ -86,20 +98,21 @@ a{color:inherit}
 
 /* ---------- demonstração interativa ---------- */
 .demo{background:#fff;border:1px solid var(--line);border-radius:var(--r);box-shadow:0 20px 40px -26px rgba(17,24,39,.35);overflow:hidden}
-.bar{display:flex;gap:6px;align-items:center;padding:10px 12px;border-bottom:1px solid var(--line);background:#fff;flex-wrap:wrap}
+.bar{display:flex;gap:6px 10px;align-items:center;padding:10px 12px;border-bottom:1px solid var(--line);background:#fff;flex-wrap:wrap;justify-content:space-between}
+.vtabs{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;max-width:100%}
+.vtabs .vp{flex:none;white-space:nowrap}
+.vtog{display:flex;gap:6px}
 .vp{border:0;background:var(--soft);color:#374151;padding:7px 14px;border-radius:8px;font:600 14px "Segoe UI",system-ui,sans-serif;cursor:pointer}
 .vp:hover{background:#E5E7EB}
 .vp.on{background:var(--ink);color:#fff}
-.bar .sp{flex:1}
-.chip2{font-size:13px;padding:6px 11px;border-radius:7px;border:1px solid #D1D5DB;background:#F9FAFB;color:#374151}
-.chip2.blue{background:#DBEAFE;border-color:var(--rede);color:#1E3A8A}
+.chip2{cursor:pointer;font:inherit;font-size:13px;padding:6px 11px;border-radius:7px;border:1px solid #D1D5DB;background:#F9FAFB;color:#374151}
+.chip2.on{background:#DBEAFE;border-color:var(--rede);color:#1E3A8A}
 .stage{background:#F6F7F9 radial-gradient(#D1D5DB 1px,transparent 1.2px) 0 0/18px 18px;padding:6px}
 .stage svg{width:100%;height:auto;display:block}
 .stat{display:flex;justify-content:space-between;gap:10px;padding:8px 14px;border-top:1px solid var(--line);font-size:12.5px;color:var(--mut);background:#fff;flex-wrap:wrap}
 .node,.cab{transition:opacity .25s}
 .node{cursor:pointer}
 .dim{opacity:.1}
-.pillsimg{margin-top:22px;border:1px solid var(--line);border-radius:10px;background:#fff;width:auto;max-width:100%}
 .hint{font-size:13px;color:var(--mut);margin:10px 2px 0}
 
 /* ---------- portas ---------- */
@@ -113,21 +126,58 @@ a{color:inherit}
 /* ---------- tabela de revisão (simulada) ---------- */
 .revwrap{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:22px;box-shadow:0 20px 40px -26px rgba(17,24,39,.35)}
 .revbtn{display:inline-block;background:var(--amber-bg);color:var(--amber-fg);border:1px solid var(--amber);font-weight:800;border-radius:6px;padding:4px 11px;font-size:14px}
-.rv{--s:1;margin-top:16px;border:1.2px solid #0B5F7A;border-radius:7px;background:#fff;overflow:hidden;width:100%}
+.rv{--s:1;margin-top:16px;border:1.2px solid #0B5F7A;border-radius:7px;background:#fff;overflow-x:auto;width:100%}
+.rvi{min-width:calc(300px*var(--s))}
+@media(max-width:600px){.revwrap{padding:14px}}
 .rv .h{background:rgba(11,95,122,.13);color:#0B5F7A;font-weight:800;padding:calc(6px*var(--s)) calc(10px*var(--s));font-size:calc(13px*var(--s))}
-.rv .r{display:grid;grid-template-columns:.7fr 1.2fr 1.4fr 3fr;gap:calc(8px*var(--s));padding:calc(5px*var(--s)) calc(10px*var(--s));font-size:calc(12px*var(--s));border-top:1px solid #F0F1F3}
+.rv .r{display:grid;grid-template-columns:calc(54px*var(--s)) calc(50px*var(--s)) calc(84px*var(--s)) minmax(0,1fr);gap:calc(8px*var(--s));padding:calc(5px*var(--s)) calc(10px*var(--s));font-size:calc(12px*var(--s));border-top:1px solid #F0F1F3}
 .rv .r.hd{color:#6B7280;font-weight:700;border-top:0;font-size:calc(10.5px*var(--s))}
-.rv .r b{font-weight:800}
+.rv .r b{font-weight:800;white-space:nowrap}
 .rng{display:flex;align-items:center;gap:12px;margin-top:18px;font-size:13px;color:var(--mut)}
 .rng input{flex:1;accent-color:var(--ink)}
 
 /* ---------- ajustes (abas) ---------- */
 .tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:16px}
+@media(max-width:600px){.vp{padding:7px 12px;font-size:13.5px}.vtabs .vp{padding:7px 10px;font-size:13px}}
 .pimg,.uimg{display:none}.pimg.on,.uimg.on{display:block}
 .cap{font-size:14px;color:#4B5563;margin:12px 4px 0}
 
 /* ---------- entrega ---------- */
-.paper{max-width:430px;margin:0 auto;background:#fff;padding:14px;border-radius:6px;box-shadow:0 0 0 1px rgba(17,24,39,.08),0 30px 50px -24px rgba(17,24,39,.45);transform:rotate(-1.6deg)}
+.paper{max-width:470px;margin:0 auto;background:#fff;padding:14px;border-radius:6px;box-shadow:0 0 0 1px rgba(17,24,39,.08),0 30px 50px -24px rgba(17,24,39,.45);transform:rotate(-1.6deg)}
+.paper.pdf{padding:0;overflow:hidden;font-family:"Segoe UI",system-ui,sans-serif}
+.pbar{display:flex;gap:4px;padding:7px 9px;background:#111827;overflow:hidden}
+.pbar span{font-size:9px;font-weight:700;padding:3px 8px;border-radius:5px;background:#374151;color:#E5E7EB;white-space:nowrap}
+.pbar span.on{background:#fff;color:#111827}
+.pband{display:flex;align-items:baseline;justify-content:space-between;gap:10px;padding:9px 12px;background:#F3F4F6;border-bottom:1px solid #D1D5DB}
+.pband b{font-size:26px;letter-spacing:-.02em;line-height:1}
+.pband small{font-size:9px;color:#6B7280;text-align:right}
+.paper.pdf svg{display:block;width:100%;height:auto;background:#fff}
+.ptab{width:100%;border-collapse:collapse;font-size:9.5px;border-top:1px solid #D1D5DB}
+.ptab th{text-align:left;background:#F3F4F6;padding:4px 10px;font-size:8.5px;color:#6B7280;text-transform:uppercase}
+.ptab td{padding:4px 10px;border-top:1px solid #EEF0F2}
+@media(max-width:700px){.paper{transform:none}}
+.hx{background:#fff;font-family:"Segoe UI",system-ui,sans-serif}
+.hxh{padding:10px 14px 9px;border-bottom:1px solid var(--line)}
+.hxh .t{font-weight:800;font-size:15px}
+.hxh .t .revb{margin-left:6px;font-size:11px;background:var(--amber-bg);color:var(--amber-fg);border:1px solid var(--amber);border-radius:5px;padding:1px 6px}
+.hxh small{display:block;color:var(--mut);font-size:11.5px}
+.hxn{display:flex;gap:6px;align-items:center;margin-top:9px;overflow-x:auto;scrollbar-width:none}
+.hxn>*{flex:none}
+.hxn .vp{padding:5px 11px;font-size:12.5px}
+.hxn .sv{width:1px;height:20px;background:var(--line)}
+.hxn input{border:1px solid var(--line);border-radius:8px;padding:5px 10px;font:12.5px "Segoe UI",system-ui,sans-serif;width:180px}
+.cd{font-size:12px;border:1px solid var(--line);border-radius:999px;padding:3px 9px;color:#374151;white-space:nowrap}
+.cd i,.dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--c);margin-right:5px}
+.hxb{display:grid;grid-template-columns:minmax(0,1.9fr) minmax(0,1fr)}
+.hxb .stage{padding:4px}
+.hxp{border-left:1px solid var(--line);padding:12px 14px;font-size:12.5px;min-height:240px}
+@media(max-width:700px){.hxb{grid-template-columns:minmax(0,1fr)}.hxp{border-left:0;border-top:1px solid var(--line);min-height:0}}
+.hxp h4{margin:0 0 2px;font-size:14px}
+.hxp .sub{color:var(--mut);font-size:11.5px;margin-bottom:8px}
+.hxp table{width:100%;border-collapse:collapse}
+.hxp th{text-align:left;font-size:10px;color:var(--mut);text-transform:uppercase;padding:3px 4px}
+.hxp td{padding:5px 4px;border-top:1px solid #F0F1F3;vertical-align:top}
+.free{color:var(--mut)}
 .out{display:grid;gap:12px;margin-top:20px}
 .out div{background:#fff;border:1px solid var(--line);border-left:4px solid var(--c);border-radius:10px;padding:12px 16px}
 .out b{display:block}.out span{color:#4B5563;font-size:15px}
@@ -258,20 +308,18 @@ a{color:inherit}
         <li style="--c:#2563EB"><b>Clique num equipamento</b> e tudo o que está ligado nele acende. No programa é Ctrl + clique.</li>
         <li style="--c:#0891B2">Cada tipo de cabo tem a sua cor e o seu código: NET, VID, DAD, ENE…</li>
       </ul>
-      <img class="pillsimg" src="img/pills.png" width="341" height="62" alt="As abas de vista do programa: Geral, Vídeo, Rede, Dados e Elétrico">
-      <p class="hint" style="margin-top:6px">As abas, como aparecem no programa.</p>
     </div>
     <div>
       <div class="demo">
-        <div class="bar" id="vbar">
-          <button class="vp on" data-v="geral">Geral</button><button class="vp" data-v="video">Vídeo</button><button class="vp" data-v="rede">Rede</button><button class="vp" data-v="dados">Dados</button><button class="vp" data-v="ene">Elétrico</button>
-          <span class="sp"></span><span class="chip2 blue">▭ Áreas</span><span class="chip2">◎ Foco</span>
+        <div class="bar">
+          <div class="vtabs" id="vbar"><button class="vp on" data-v="geral">Geral</button><button class="vp" data-v="video">Vídeo</button><button class="vp" data-v="rede">Rede</button><button class="vp" data-v="dados">Dados</button><button class="vp" data-v="ene">Elétrico</button></div>
+          <div class="vtog"><button class="chip2 on" id="tgA" aria-pressed="true">▭ Áreas</button><button class="chip2 on" id="tgF" aria-pressed="true">◎ Foco</button></div>
         </div>
         <div class="stage"><svg id="dg" viewBox="0 0 760 380" role="img" aria-label="Exemplo de diagrama com vistas"></svg>
           <noscript><img src="img/uso-escritorio.jpg" alt="Diagrama de rede de escritório"></noscript></div>
         <div class="stat"><span id="st1">9 equipamentos · 10 cabos</span><span id="st2">Vista: Geral</span></div>
       </div>
-      <p class="hint">É de brincadeira, mas funciona como no programa. Clique nas abas e nos equipamentos.</p>
+      <p class="hint">É de brincadeira, mas funciona como no programa. Clique nas abas, nos equipamentos e nos botões Áreas e Foco.</p>
     </div>
   </div>
 </section>
@@ -309,7 +357,7 @@ a{color:inherit}
     <div class="shotwrap2">
       <span class="tag pin dw" style="left:76%;top:40%">Equipamento em foco</span>
       <span class="tag pin dw" style="left:40%;top:56%">O que está ligado nele</span>
-      <div class="win"><img src="img/foco.jpg" width="1123" height="655" loading="lazy" alt="PC Compras em foco: o switch, o patch panel e o monitor ficam em destaque e o resto do diagrama esmaece"></div>
+      <div class="win"><picture><source media="(max-width:700px)" srcset="img/foco-m.jpg"><img src="img/foco.jpg" width="1123" height="655" loading="lazy" alt="PC Compras em foco: o switch, o patch panel e o monitor ficam em destaque e o resto do diagrama esmaece"></picture></div>
     </div>
     <div class="more">
       <div><b>Ctrl + clique</b><span>Destaca o item e tudo o que está ligado a ele.</span></div>
@@ -348,7 +396,7 @@ a{color:inherit}
       </ul>
     </div>
     <div class="shot2">
-      <div class="win"><img src="img/prefs-interacao.jpg" width="1026" height="776" loading="lazy" alt="Preferências de interação: o que a dica do cabo mostra"></div>
+      <div class="win pan"><picture><source media="(max-width:700px)" srcset="img/prefs-interacao-m.jpg"><img src="img/prefs-interacao.jpg" width="1026" height="776" loading="lazy" alt="Preferências de interação: o que a dica do cabo mostra"></picture></div>
     </div>
   </div>
 </section>
@@ -369,12 +417,12 @@ a{color:inherit}
     <div class="revwrap">
       <span class="revbtn">🕘 REV 2</span>
       <div class="rv" id="rv">
-        <div class="h">Tabela de revisão</div>
+        <div class="rvi"><div class="h">Tabela de revisão</div>
         <div class="r hd"><span>REV</span><span>Data</span><span>Responsável</span><span>Descrição</span></div>
         <div class="r"><b>REV 0</b><span>12/03</span><span>—</span><span>Emissão inicial</span></div>
         <div class="r"><b>REV 1</b><span>28/03</span><span>—</span><span>Troca dos monitores da sala</span></div>
         <div class="r"><b>REV 2</b><span>09/04</span><span>—</span><span>Novo patch panel no rack</span></div>
-      </div>
+      </div></div>
       <div class="rng"><span>Menor</span><input id="rs" type="range" min="70" max="190" value="100" aria-label="Tamanho da tabela"><span>Maior</span></div>
     </div>
   </div>
@@ -397,10 +445,10 @@ a{color:inherit}
       <div class="tabs" id="ptabs">
         <button class="vp on" data-i="0">Aparência</button><button class="vp" data-i="1">Equipamentos</button><button class="vp" data-i="2">Interação</button><button class="vp" data-i="3">Cores</button>
       </div>
-      <div class="win pimg on"><img src="img/prefs-aparencia.jpg" width="1026" height="767" loading="lazy" alt="Preferências: aparência"></div>
-      <div class="win pimg"><img src="img/prefs-equipamentos.jpg" width="1037" height="795" loading="lazy" alt="Preferências: equipamentos novos"></div>
-      <div class="win pimg"><img src="img/prefs-interacao.jpg" width="1026" height="776" loading="lazy" alt="Preferências: interação"></div>
-      <div class="win pimg"><img src="img/prefs-cores.jpg" width="1022" height="793" loading="lazy" alt="Preferências: cores e roteamento"></div>
+      <div class="win pan pimg on"><picture><source media="(max-width:700px)" srcset="img/prefs-aparencia-m.jpg"><img src="img/prefs-aparencia.jpg" width="1026" height="767" loading="lazy" alt="Preferências: aparência"></picture></div>
+      <div class="win pan pimg"><picture><source media="(max-width:700px)" srcset="img/prefs-equipamentos-m.jpg"><img src="img/prefs-equipamentos.jpg" width="1037" height="795" loading="lazy" alt="Preferências: equipamentos novos"></picture></div>
+      <div class="win pan pimg"><picture><source media="(max-width:700px)" srcset="img/prefs-interacao-m.jpg"><img src="img/prefs-interacao.jpg" width="1026" height="776" loading="lazy" alt="Preferências: interação"></picture></div>
+      <div class="win pan pimg"><picture><source media="(max-width:700px)" srcset="img/prefs-cores-m.jpg"><img src="img/prefs-cores.jpg" width="1022" height="793" loading="lazy" alt="Preferências: cores e roteamento"></picture></div>
       <p class="cap" id="pcap">Fonte, tamanho do nome, do código e do ícone. A pré-visualização muda na hora.</p>
     </div>
   </div>
@@ -418,19 +466,42 @@ a{color:inherit}
         <div style="--c:#0891B2"><b>HTML</b><span>Abre no navegador de qualquer computador, com busca, filtros e detalhes de cada item.</span></div>
       </div>
     </div>
-    <div class="paper"><img src="img/shot-export.jpg" width="821" height="932" loading="lazy" alt="Diagrama exportado, sem a interface do programa"></div>
+    <div class="paper pdf" aria-label="Exemplo de página de PDF exportada pelo Sysline">
+      <div class="pbar"><span class="on">Geral</span><span>Vídeo</span><span>Rede</span><span>Dados</span><span>Elétrico</span><span>Equipamentos</span></div>
+      <div class="pband"><b>Geral</b><small>Escritório Exemplo · REV 2<br>09/04/2026 · Davi Moraes</small></div>
+      <svg id="dg3" viewBox="0 0 760 380" role="img" aria-label="Diagrama do escritório na página do PDF"></svg>
+      <table class="ptab"><tr><th>Equipamento</th><th>Marca</th><th>Modelo</th><th>Série</th></tr>
+        <tr><td>SERVIDOR</td><td>Dell</td><td>PowerEdge R250</td><td>4F7K2</td></tr>
+        <tr><td>SWITCH</td><td>Cisco</td><td>SG350-28</td><td>FOC2218</td></tr>
+        <tr><td>NO-BREAK</td><td>APC</td><td>Smart-UPS 1500</td><td>AS2130</td></tr></table>
+    </div>
   </div>
 
   <div class="wrap" style="margin-top:56px">
     <h3 class="h3">O HTML que o Sysline cria</h3>
     <p class="lead" style="max-width:640px">Uma página única que você manda por e-mail ou WhatsApp. Quem abre navega pelo diagrama como se estivesse no programa, só que sem poder mexer.</p>
     <div class="browser">
-      <div class="bhead"><i></i><i></i><i></i><span class="url">diagrama.html</span></div>
-      <img src="img/html-completo.jpg" width="1600" height="774" loading="lazy" alt="HTML exportado pelo Sysline: diagrama com busca, filtros por tipo de cabo e painel com a lista de portas do equipamento selecionado">
+      <div class="bhead"><i></i><i></i><i></i><span class="url">escritorio-exemplo.html</span></div>
+      <div class="hx">
+        <div class="hxh">
+          <div class="t">Escritório Exemplo <span class="revb">REV 2</span></div>
+          <small id="hxs">9 equipamentos · 10 cabos · gerado em 09/04/2026</small>
+          <div class="hxn" id="hxn">
+            <button class="vp on" data-v="geral">Geral</button><button class="vp" data-v="video">Vídeo</button><button class="vp" data-v="rede">Rede</button><button class="vp" data-v="dados">Dados</button><button class="vp" data-v="ene">Elétrico</button>
+            <span class="sv"></span><input id="hxq" type="search" placeholder="Buscar equipamento ou porta" aria-label="Buscar">
+            <span class="cd" style="--c:#DB2777"><i></i>Vídeo</span><span class="cd" style="--c:#2563EB"><i></i>Rede</span><span class="cd" style="--c:#0891B2"><i></i>Dados</span><span class="cd" style="--c:#6B7280"><i></i>Energia</span>
+          </div>
+        </div>
+        <div class="hxb">
+          <div class="stage"><svg id="dg2" viewBox="0 0 760 380" role="img" aria-label="Diagrama no HTML exportado"></svg></div>
+          <aside class="hxp" id="hxp"></aside>
+        </div>
+      </div>
     </div>
+    <p class="hint">Exemplo ao vivo: use a busca, as abas e clique num equipamento para ver a lista de portas.</p>
     <div class="more">
       <div><b>Busca</b><span>Digite o nome do equipamento, da porta ou do cabo e vá direto nele.</span></div>
-      <div><b>Filtro por tipo de cabo</b><span>Vídeo, rede, subsea, serial, energia: ligue só o que quer ver.</span></div>
+      <div><b>Abas por sistema</b><span>Vídeo, rede, dados ou elétrico: ligue só o que quer ver.</span></div>
       <div><b>Lista de portas ao clicar</b><span>Cada porta com o tipo e o que está ligado nela, ou "livre" se não tem nada.</span></div>
       <div><b>Revisão dentro do desenho</b><span>A tabela de revisão aparece no canto, e o rodapé leva o seu nome.</span></div>
     </div>
@@ -461,7 +532,7 @@ a{color:inherit}
       <div class="dlb"><a class="btn go" href="https://github.com/domraes/Sysline-releases/releases/download/v0.1.11/Sysline-Setup-0.1.11.exe">Baixar o instalador</a><small><b>Recomendado.</b> Instala com atalhos, abre mais rápido e desinstala por completo.</small></div>
       <div class="dlb"><a class="btn go2" href="https://github.com/domraes/Sysline-releases/releases/download/v0.1.11/Sysline-0.1.11-Windows.zip">Baixar a versão portátil</a><small>Arquivo .zip: extraia e abra o <b>Sysline.exe</b> de qualquer pasta, sem instalar.</small></div>
     </div>
-    <div class="meta">Versão 0.1.11 · atualizado em 25/12/2026 · Windows 10 ou 11 (64 bits) · não precisa instalar o .NET</div>
+    <div class="meta">Versão 0.1.11 · atualizado em 26/12/2026 · Windows 10 ou 11 (64 bits) · não precisa instalar o .NET</div>
 
     
     <div class="meta" style="margin-top:6px">Os botões baixam direto do GitHub (<b>Sysline-Setup-0.1.11.exe</b> e <b>Sysline-0.1.11-Windows.zip</b>). <a href="https://github.com/domraes/Sysline-releases/releases/latest" style="color:#67E8F9">Ver a página da versão no GitHub</a></div>
@@ -494,11 +565,15 @@ a{color:inherit}
   </div>
 </section>
 
+<div id="lb" role="dialog" aria-label="Imagem ampliada"><div class="lbin"><img alt=""></div><button class="lbx" aria-label="Fechar">✕</button><div class="lbh">Arraste para mover · pince para dar zoom</div></div>
+
 <script>
-/* ===== diagrama de exemplo ===== */
-(function(){
-  var NS="http://www.w3.org/2000/svg", svg=document.getElementById('dg'); if(!svg) return;
+/* ===== diagrama de exemplo (usado na demonstração, no PDF e no HTML de mentira) ===== */
+var DG=(function(){
+  var NS="http://www.w3.org/2000/svg";
   var COL={rede:'#2563EB',dados:'#0891B2',video:'#DB2777',ene:'#6B7280'};
+  var PFX={rede:'ETH',video:'HDMI',dados:'USB',ene:'PWR'}, TIPO={rede:'Ethernet',video:'Vídeo',dados:'Dados',ene:'Energia'};
+  var names={geral:'Geral',video:'Vídeo',rede:'Rede',dados:'Dados',ene:'Elétrico'};
   var areas=[{t:'SALA DE TI',x:16,y:16,w:336,h:348},{t:'ESCRITÓRIO',x:372,y:16,w:372,h:172},{t:'RECEPÇÃO',x:372,y:204,w:372,h:160}];
   var N={ navipac:{n:'SERVIDOR',x:36,y:50,w:120,h:46,s:'#2563EB',k:['rede','video','dados']},
           sw:{n:'SWITCH',x:36,y:150,w:120,h:46,s:'#0891B2',k:['rede','dados','ene']},
@@ -519,38 +594,101 @@ a{color:inherit}
           {k:'ene',a:'ups',b:'dvr',p:[[156,319],[454,319],[454,296]]},
           {k:'dados',a:'gyro',b:'sw',p:[[200,283],[126,283],[126,196]],l:['DAD 1',126,240]},
           {k:'dados',a:'gyro',b:'navipac',p:[[226,260],[226,80],[156,80]]} ];
-  function E(t,a,p){var e=document.createElementNS(NS,t);for(var k in a)e.setAttribute(k,a[k]);(p||svg).appendChild(e);return e}
-  areas.forEach(function(a){E('rect',{x:a.x,y:a.y,width:a.w,height:a.h,rx:8,fill:'#E9EAEE'});
-    var t=E('text',{x:a.x+10,y:a.y+22,'font-size':15,'font-weight':700,fill:'#6B7280','font-family':'Segoe UI,system-ui,sans-serif'});t.textContent=a.t});
-  var cabEls=C.map(function(c){
-    var g=E('g',{'class':'cab'});
-    E('path',{d:'M'+c.p.map(function(q){return q.join(' ')}).join(' L'),fill:'none',stroke:COL[c.k],'stroke-width':2,'stroke-linejoin':'round'},g);
-    [c.p[0],c.p[c.p.length-1]].forEach(function(q){E('circle',{cx:q[0],cy:q[1],r:3.6,fill:COL[c.k]},g)});
-    if(c.l){E('rect',{x:c.l[1]-21,y:c.l[2]-8,width:42,height:16,rx:8,fill:'#fff',stroke:COL[c.k],'stroke-width':1.2},g);
-      var t=E('text',{x:c.l[1],y:c.l[2]+4,'text-anchor':'middle','font-size':10,'font-weight':700,fill:COL[c.k],'font-family':'ui-monospace,Consolas,monospace'},g);t.textContent=c.l[0]}
-    return g});
-  var nodeEls={};
-  Object.keys(N).forEach(function(id){var n=N[id];
-    var g=E('g',{'class':'node'});
-    E('rect',{x:n.x,y:n.y,width:n.w,height:n.h,rx:3,fill:n.d?'#111827':'#fff',stroke:n.d?'#111827':n.s,'stroke-width':1.6},g);
-    var t=E('text',{x:n.x+n.w/2,y:n.y+n.h/2+5,'text-anchor':'middle','font-size':n.d?12:13.5,'font-weight':700,fill:n.d?'#fff':'#111827','font-family':'Segoe UI,system-ui,sans-serif'},g);t.textContent=n.n;
-    g.addEventListener('click',function(ev){ev.stopPropagation();focus=(focus===id?null:id);upd()});
-    nodeEls[id]=g});
-  var view='geral',focus=null,names={geral:'Geral',video:'Vídeo',rede:'Rede',dados:'Dados',ene:'Elétrico'};
-  function upd(){
-    var vis=C.map(function(c){return (view==='geral'||c.k===view)&&(!focus||c.a===focus||c.b===focus)});
-    var near={};if(focus){near[focus]=1;C.forEach(function(c,i){if(vis[i]){near[c.a]=1;near[c.b]=1}})}
-    var nn=0,cc=0;
-    Object.keys(N).forEach(function(id){var ok=(view==='geral'||N[id].k.indexOf(view)>-1)&&(!focus||near[id]);
-      nodeEls[id].classList.toggle('dim',!ok);if(ok)nn++});
-    cabEls.forEach(function(g,i){g.classList.toggle('dim',!vis[i]);if(vis[i])cc++});
-    document.getElementById('st1').textContent=nn+' equipamentos · '+cc+' cabos';
-    document.getElementById('st2').textContent='Vista: '+names[view]+(focus?' · Foco em '+N[focus].n:'');
+  /* nomes das portas: ETH 1, ETH 2… por equipamento e tipo */
+  var cnt={}; C.forEach(function(c){['a','b'].forEach(function(e){var key=c[e]+'|'+c.k;cnt[key]=(cnt[key]||0)+1;c['p'+e]=PFX[c.k]+' '+cnt[key]})});
+  function ports(id){
+    var rows=[];C.forEach(function(c){
+      if(c.a===id) rows.push({p:c.pa,t:TIPO[c.k],k:c.k,o:N[c.b].n+' · '+c.pb});
+      else if(c.b===id) rows.push({p:c.pb,t:TIPO[c.k],k:c.k,o:N[c.a].n+' · '+c.pa})});
+    N[id].k.slice(0,2).forEach(function(k){var n=(cnt[id+'|'+k]||0)+1;rows.push({p:PFX[k]+' '+n,t:TIPO[k],k:k,o:null})});
+    return rows}
+
+  function mk(svg,o){
+    o=o||{};
+    function E(t,a,p){var e=document.createElementNS(NS,t);for(var k in a)e.setAttribute(k,a[k]);(p||svg).appendChild(e);return e}
+    var ga=E('g',{});
+    areas.forEach(function(a){E('rect',{x:a.x,y:a.y,width:a.w,height:a.h,rx:8,fill:'#E9EAEE'},ga);
+      var t=E('text',{x:a.x+10,y:a.y+22,'font-size':15,'font-weight':700,fill:'#6B7280','font-family':'Segoe UI,system-ui,sans-serif'},ga);t.textContent=a.t});
+    var cabEls=C.map(function(c){
+      var g=E('g',{'class':'cab'});
+      E('path',{d:'M'+c.p.map(function(q){return q.join(' ')}).join(' L'),fill:'none',stroke:COL[c.k],'stroke-width':2,'stroke-linejoin':'round'},g);
+      [c.p[0],c.p[c.p.length-1]].forEach(function(q){E('circle',{cx:q[0],cy:q[1],r:3.6,fill:COL[c.k]},g)});
+      if(c.l){E('rect',{x:c.l[1]-21,y:c.l[2]-8,width:42,height:16,rx:8,fill:'#fff',stroke:COL[c.k],'stroke-width':1.2},g);
+        var t=E('text',{x:c.l[1],y:c.l[2]+4,'text-anchor':'middle','font-size':10,'font-weight':700,fill:COL[c.k],'font-family':'ui-monospace,Consolas,monospace'},g);t.textContent=c.l[0]}
+      return g});
+    var nodeEls={};
+    Object.keys(N).forEach(function(id){var n=N[id];
+      var g=E('g',{'class':'node'});
+      E('rect',{x:n.x,y:n.y,width:n.w,height:n.h,rx:3,fill:n.d?'#111827':'#fff',stroke:n.d?'#111827':n.s,'stroke-width':1.6},g);
+      var t=E('text',{x:n.x+n.w/2,y:n.y+n.h/2+5,'text-anchor':'middle','font-size':n.d?12:13.5,'font-weight':700,fill:n.d?'#fff':'#111827','font-family':'Segoe UI,system-ui,sans-serif'},g);t.textContent=n.n;
+      if(o.interactive) g.addEventListener('click',function(ev){ev.stopPropagation();if(!st.foco)return;st.focus=(st.focus===id?null:id);upd()});
+      nodeEls[id]=g});
+    var st={view:'geral',focus:null,areas:true,foco:true,q:''};
+    function upd(){
+      var q=st.q.trim().toLowerCase();
+      var vis=C.map(function(c){return (st.view==='geral'||c.k===st.view)&&(!st.focus||c.a===st.focus||c.b===st.focus)});
+      var near={};if(st.focus){near[st.focus]=1;C.forEach(function(c,i){if(vis[i]){near[c.a]=1;near[c.b]=1}})}
+      var nn=0,cc=0;
+      Object.keys(N).forEach(function(id){var ok=(st.view==='geral'||N[id].k.indexOf(st.view)>-1)&&(!st.focus||near[id])&&(!q||N[id].n.toLowerCase().indexOf(q)>-1);
+        nodeEls[id].classList.toggle('dim',!ok);if(ok)nn++});
+      cabEls.forEach(function(g,i){g.classList.toggle('dim',!vis[i]);if(vis[i])cc++});
+      ga.style.display=st.areas?'':'none';
+      if(o.onChange)o.onChange(st,nn,cc)}
+    if(o.interactive) svg.addEventListener('click',function(){if(st.focus){st.focus=null;upd()}});
+    upd();
+    return {st:st,upd:upd};
   }
-  svg.addEventListener('click',function(){if(focus){focus=null;upd()}});
-  document.getElementById('vbar').addEventListener('click',function(e){var b=e.target.closest('.vp');if(!b)return;
-    view=b.dataset.v;focus=null;[].forEach.call(this.querySelectorAll('.vp'),function(x){x.classList.toggle('on',x===b)});upd()});
-  upd();
+  return {mk:mk,N:N,names:names,ports:ports,COL:COL};
+})();
+
+/* vista interativa */
+(function(){
+  var svg=document.getElementById('dg'); if(!svg) return;
+  var d=DG.mk(svg,{interactive:true,onChange:function(st,nn,cc){
+    document.getElementById('st1').textContent=nn+' equipamentos · '+cc+' cabos';
+    document.getElementById('st2').textContent='Vista: '+DG.names[st.view]+(st.focus?' · Foco em '+DG.N[st.focus].n:'')}});
+  var bar=document.getElementById('vbar');
+  bar.addEventListener('click',function(e){var b=e.target.closest('.vp');if(!b)return;
+    d.st.view=b.dataset.v;d.st.focus=null;[].forEach.call(bar.children,function(x){x.classList.toggle('on',x===b)});d.upd()});
+  function tog(id,key){var b=document.getElementById(id);b.addEventListener('click',function(){
+    d.st[key]=!d.st[key];if(key==='foco'&&!d.st.foco)d.st.focus=null;b.classList.toggle('on',d.st[key]);b.setAttribute('aria-pressed',d.st[key]);d.upd()})}
+  tog('tgA','areas');tog('tgF','foco');
+})();
+
+/* PDF de exemplo (parado) */
+(function(){var s=document.getElementById('dg3');if(s)DG.mk(s,{})})();
+
+/* HTML de exemplo (busca, abas e lista de portas) */
+(function(){
+  var svg=document.getElementById('dg2'); if(!svg) return;
+  var panel=document.getElementById('hxp'),sub=document.getElementById('hxs');
+  function showPanel(st){
+    if(!st.focus){panel.innerHTML='<h4>Clique num equipamento</h4><div class="sub">A lista de portas aparece aqui, com o que está ligado em cada uma.</div>';return}
+    var n=DG.N[st.focus],rows=DG.ports(st.focus);
+    var used=rows.filter(function(r){return r.o}).length;
+    panel.innerHTML='<h4>'+n.n+'</h4><div class="sub">'+rows.length+' portas · '+used+' cabos</div><table><tr><th>Porta</th><th>Tipo</th><th>Conexão</th></tr>'+
+      rows.map(function(r){return '<tr><td>'+r.p+'</td><td>'+r.t+'</td><td>'+(r.o?'<span class="dot" style="--c:'+DG.COL[r.k]+'"></span>'+r.o:'<span class="free">livre</span>')+'</td></tr>'}).join('')+'</table>'}
+  var d=DG.mk(svg,{interactive:true,onChange:function(st,nn,cc){showPanel(st);sub.textContent=nn+' equipamentos · '+cc+' cabos · gerado em 09/04/2026'}});
+  d.st.focus='sw';d.upd();
+  var nav=document.getElementById('hxn');
+  nav.addEventListener('click',function(e){var b=e.target.closest('.vp');if(!b)return;
+    d.st.view=b.dataset.v;d.st.focus=null;[].forEach.call(nav.querySelectorAll('.vp'),function(x){x.classList.toggle('on',x===b)});d.upd()});
+  document.getElementById('hxq').addEventListener('input',function(){d.st.q=this.value;d.upd()});
+})();
+
+/* ===== ampliar imagens (toque) ===== */
+(function(){
+  var lb=document.getElementById('lb'),im=lb.querySelector('img');
+  [].forEach.call(document.querySelectorAll('.win'),function(w){if(w.querySelector('img'))w.classList.add('zi')});
+  function open(src){
+    var small=innerWidth<900;
+    im.onload=function(){var nw=im.naturalWidth||1200;im.style.width=(small?Math.min(Math.max(innerWidth*2.6,900),nw*1.3):Math.min(nw,innerWidth-40))+'px'};
+    im.src=src;lb.classList.add('on');document.body.style.overflow='hidden'}
+  function close(){lb.classList.remove('on');document.body.style.overflow='';im.removeAttribute('src')}
+  document.addEventListener('click',function(e){var t=e.target;
+    if(t.closest('#lb')){if(t.classList.contains('lbx')||t===lb||t.classList.contains('lbin'))close();return}
+    var i=t.closest('.win img');if(i)open(i.currentSrc||i.src)});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')close()});
 })();
 
 /* ===== tamanho da tabela de revisão ===== */
